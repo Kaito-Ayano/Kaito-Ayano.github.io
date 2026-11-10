@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财务分析与数据可视化作品集</title>
+<style>
+  body { font-family: "Times New Roman", "SimSun", "宋体", serif; margin: 0; background: #F6F8FA; color: #16324F; }
+  header { background: #16324F; color: #fff; padding: 34px 24px 28px; }
+  .wrap { max-width: 860px; margin: 0 auto; position: relative; }
+  .lang { position: absolute; top: 0; right: 0; font-size: 13px; }
+  .lang a { color: #cfe0ee; text-decoration: none; margin-left: 12px; }
+  .lang a.cur { color: #fff; font-weight: bold; border-bottom: 2px solid #3ECFA8; padding-bottom: 2px; }
+  h1 { margin: 0 0 8px; font-size: 26px; }
+  .sub { margin: 0; opacity: .85; font-size: 14px; }
+  main { max-width: 860px; margin: 0 auto; padding: 22px 24px; }
+  section { background: #fff; border: 1px solid #D8E0E8; border-radius: 10px; padding: 16px 22px; margin: 16px 0; }
+  h2 { font-size: 18px; margin: 0 0 2px; }
+  .cnote { font-size: 12px; color: #5a6b7b; margin: 0 0 10px; }
+  .item { margin: 13px 0; }
+  .item a { font-size: 15.5px; font-weight: bold; color: #0E7C7B; text-decoration: none; }
+  .item a:hover { text-decoration: underline; }
+  .item .tail { font-size: 13.5px; color: #16324F; }
+  .desc { font-size: 13px; color: #5a6b7b; margin-top: 2px; line-height: 1.55; }
+  footer { text-align: center; font-size: 12px; color: #5a6b7b; padding: 18px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="lang"><a href="index.html" class="cur">中文</a> <a href="en.html">English</a> <a href="ru.html">Русский</a></div>
+<h1>财务分析与数据可视化作品集</h1>
+<p class="sub">财务分析 × 数据可视化 · 数据集、交互式仪表盘与商业计划书</p>
+</div></header><main>
+<section>
+<h2>1. 华为年报多准则数据集与可视化看板</h2>
+<p class="cnote">个人独立交付 · 2015–2025 十一个财年</p>
+<div class="item">
+<a href="datasets/huawei/02_Dashboard/Huawei_2015-2025_Dashboard.html">华为年报交互式可视化看板</a><span class="tail">（2015–2025 · 中/英/俄）</span>
+<div class="desc">覆盖营收利润、资产负债、现金流、比率趋势与非财务指标，6 页签 33 张图表，支持三语切换。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/01_CN_IFRS_Huawei_Annual_Reports_2015-2025.xlsx">华为年报数据库 · 中文 IFRS 工作簿</a><span class="tail"></span>
+<div class="desc">2015–2025 十一个财年三大报表与附注科目，17 张表同构，28 项财务主指标 + 19 项 ESG 指标。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/02_EN_IFRS_Huawei_Annual_Reports_2015-2025.xlsx">华为年报数据库 · 英文 IFRS 工作簿</a><span class="tail"></span>
+<div class="desc">与中文版同构，支持跨语言核对与国际读者阅读。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/03_RU-A_IFRS_Huawei_Годовые_отчёты_2015-2025_МСФО.xlsx">华为年报数据库 · 俄文 МСФО 工作簿</a><span class="tail"></span>
+<div class="desc">IFRS 俄文口径，适配中亚市场阅读习惯。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/04_RU-B_РСБУ_Huawei_Бухгалтерский_баланс.xlsx">华为年报数据库 · 俄文 РСБУ 工作簿</a><span class="tail"></span>
+<div class="desc">俄罗斯法定准则口径，支持 IFRS/РСБУ 双准则对照。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/03_Documentation/Huawei_Coursework_Trilingual_Note.docx">华为财务研究项目说明</a><span class="tail">（三语）</span>
+<div class="desc">数据来源、建库口径与异常披露处理的系统说明，中/英/俄三语撰写。</div>
+</div>
+</section>
+<section>
+<h2>2. 银行流水 × 账面 逐笔勾稽工具（recon）</h2>
+<p class="cnote">AI Agent 协作交付 ｜ 需求定义 → 方案评审 → 实现验证 → 人工复核兜底 ｜ 合成数据（虚构公司「星桥贸易有限公司」）<br>AI 负责逐笔对账找差异，人工负责裁决与复核——这正是会计「银行倒盘 / 银行对账」的完整流程演示。</p>
+<div class="item">
+<a href="datasets/recon-tool/recon_report.html">银行流水 × 账面 逐笔勾稽 · 结果报告</a><span class="tail">（含四类差异台账与银行余额调节表）</span>
+<div class="desc">以「需求定义 → 方案评审 → 实现验证」的 AI Agent 协作流程完成：先按参考号精确配对，未命中再按金额+户名+方向+日期（±3 天容差）做 1:1 模糊匹配，严格保证一笔银行记录只对应一笔账面记录，剩余记录归入单边台账。输出金额不符、日期错位、重复记账、单边四类差异台账与平衡的银行余额调节表，每条差异均带「人工复核」列。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/recon.py">勾稽工具源码 recon.py</a><span class="tail"></span>
+<div class="desc">纯 Python 标准库实现：零第三方依赖、离线可运行、结果可复现（固定随机种子合成样例数据）；关键判定均带注释，差异分类与调节表调整项一一对应。协作方式：AI Agent 生成与加固代码，人对匹配规则、数据口径与验收标准逐项裁决（human-in-the-loop），并以预先埋入的差异清单（ground truth）做回归验证——确保 AI 输出可解释、可审计、可复核。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/output/reconciliation.csv">银行余额调节表（CSV）</a><span class="tail"></span>
+<div class="desc">将银行对账单期末余额逐项调节至企业账面期末余额：未达账、银行已记企业未记、金额更正、重复记账分列展示，调整合计与四类差异台账交叉印证（校验差异 0.00）。调节表与差异台账互为审计证据——任何一个数字都能一路追溯到原始流水，这是审计与核算工作最看重的可追溯性。</div>
+</div>
+</section>
+<section>
+<h2>3. 德勤数字化精英挑战赛（2026 Deloitte Digital Camp）</h2>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/">交互式审计 Demo：Sentinel</a><span class="tail"></span>
+<div class="desc">以“规则初筛 → 团伙关系图谱 → 人工复核留痕”还原三段式数字化审计流程；风险阈值可调，复核记录一键导出，合成数据可复现。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Arbiter/">AI 治理诊断工作台：Arbiter</a><span class="tail"></span>
+<div class="desc">面向金融机构 AI 治理的诊断工具：风险画像 → 成熟度雷达 → 人工裁决 → 90 天治理路线图；监管映射 SR 11-7、BCBS 239 与欧盟《人工智能法案》。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">演示视频：Sentinel 与 Arbiter 90 秒导览（含讲解字幕）</a><span class="tail"></span>
+<div class="desc">两个作品的完整操作演示与讲解；若在线 Demo 无法打开，可观看此视频。</div>
+</div>
+</section>
+<section>
+<h2>4. 中国国际大学生创新大赛（中亚赛区）· 轻体 LightFit</h2>
+<div class="item">
+<a href="lightfit-app/demo/lightfit_v8.4.3_demo.html">轻体 LightFit v8.4.3 独立演示</a><span class="tail"></span>
+<div class="desc">生活化健康管理平台的完整交互演示，中/英/俄/哈/韩五语言界面，浏览器直接打开，无需安装。</div>
+</div>
+
+<div class="item">
+<a href="datasets/lightfit-dashboard/LightFit_Dashboard.html">轻体 LightFit · 可视化数据看板</a><span class="tail"></span>
+<div class="desc">轻体 LightFit 平台的数据可视化看板，中/英双语图表交互浏览。</div>
+</div>
+<div class="item">
+<a href="datasets/lightfit-dashboard/LightFit_Dashboard.pdf">轻体 LightFit · 数据看板（PDF 竞赛版）</a><span class="tail"></span>
+<div class="desc">竞赛提交的数据看板 PDF 版，14 页中英双语全图表，可直接下载阅读。</div>
+</div>
+<div class="item">
+<a href="business-plan/LightFit-Business-Plan-CN.pdf">轻体 LightFit 商业计划书（中文 PDF）</a><span class="tail"></span>
+<div class="desc">面向中亚市场的健康管理产品商业计划书，竞赛提交件。</div>
+</div>
+<div class="item">
+<a href="business-plan/LightFit-Business-Plan-En.pdf">轻体 LightFit 商业计划书（英文）</a><span class="tail">（英文 PDF）</span>
+<div class="desc">市场分析、产品设计与运营策略全案；PPTX 源文件亦在仓库中。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LightFit-Android">轻体 LightFit · Android (Java) 源码仓库</a><span class="tail"></span>
+<div class="desc">Java 重制版：五语言界面、端侧 AI 体态识别、AES-256 本地加密存储——从需求分析到可安装产品的完整交付。</div>
+</div>
+</section>
+<section>
+<h2>5. 更多财务分析实践</h2>
+<div class="item">
+<a href="datasets/mihoyo/02_Dashboard/miHoYo_Dashboard.html">miHoYo 2014–2025 财务分析仪表盘</a><span class="tail"></span>
+<div class="desc">成长型游戏公司十余年财务表现可视化：收入结构、研发投入与利润趋势。</div>
+</div>
+<div class="item">
+<a href="datasets/mihoyo/01_Excel/miHoYo_Financial_Analysis_2014-2025.xlsx">miHoYo 财务分析工作簿与原始数据</a><span class="tail"></span>
+<div class="desc">完整数据底层与计算过程，结果可复现、可验证（附机读 JSON）。</div>
+</div>
+</section>
+<footer>© Kaito Ayano · 保留所有权利 / All rights reserved</footer>
+</main></body></html>
