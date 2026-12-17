@@ -9,6 +9,16 @@ final UI design; asset contents are maintained here meanwhile.
 - Only product/work names are used; the sole author identity is **Kaito Ayano**.
 - All content is stored and served without accounts, tracking or cloud collection.
 
+## Public project index
+
+### AI Review & Evidence Kit / AI 复核与证据留痕
+
+- Live showcase: https://kaito-ayano.github.io/ai-review-evidence-kit/
+- Repository: https://github.com/Kaito-Ayano/ai-review-evidence-kit
+- Summary: 3 real cases + a reusable AI review workflow (decision tables, role cards, handover protocol and evidence templates).
+- Licence: Source-Available Non-Commercial Licence 1.0 (not open source). Recruiters and interviewers may read it for assessment; technical peers may reproduce it non-commercially with attribution; commercial use or collection of the schemes under recruitment/interview/case-analysis pretexts requires prior written permission via the GitHub Issues template.
+- Contents: `portfolio/` public case collection (241 files, 29 `evidence_id` entries and 240 file hashes); `docs/` GitHub Pages showcase.
+
 ## Asset inventory
 
 | Path | Content |
