@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>财务分析与数据可视化作品集</title>
+<title>AI 赋能财务、风控与审计 · 作品集</title>
 <style>
   body { font-family: "Times New Roman", "SimSun", "宋体", serif; margin: 0; background: #F6F8FA; color: #16324F; }
   header { background: #16324F; color: #fff; padding: 34px 24px 28px; }
@@ -28,19 +28,68 @@
 <body>
 <header><div class="wrap">
 <div class="lang"><a href="index.html" class="cur">中文</a> <a href="en.html">English</a> <a href="ru.html">Русский</a></div>
-<h1>财务分析与数据可视化作品集</h1>
-<p class="sub">财务分析 × 数据可视化 · 数据集、交互式仪表盘与商业计划书</p>
+<h1>AI 赋能财务、风控与审计作品集</h1>
+<p class="sub">财务分析 × 风险控制 × 智能审计：自动执审 Skill、RAG 条款检索、审计留痕工作流与三语数据可视化</p>
 </div></header><main>
 <section>
 <h2>AI 应用经验 · README</h2>
-<p class="cnote">四段 AI 应用实践总览 · 供审阅者阅读（网页版，可直接浏览或打印）</p>
+<p class="cnote">AI 能力全景 · L0–L4 五层实证 · 按百度「AI 审计专家」简历叙事排序（网页版，可直接浏览或打印）</p>
 <div class="item">
-<a href="README_AI应用经验.html">AI 应用经验 · README：华为年报 / 对账工具 / 德勤挑战赛 / LightFit</a><span class="tail"></span>
-<div class="desc">每段实践统一给出「概要 / AI 应用领域 / 人工核对 / 成果 / 链接」，并说明 AI 在四段实践中从信息抽取、可运行程序到全链路交付的递进用法，以及「先定验收标准、产出必须可核验」的一致做法。</div>
+<a href="README_AI应用经验.html">AI 应用经验 · README：LedgerLens / 德勤 Sentinel·Arbiter·AI 复核 / 致同·国信 AI 实操 / 数模一等奖</a><span class="tail"></span>
+<div class="desc">按「概要 / AI 能力 / 人工复核 / 成果 / 链接」逐项说明：自动执审 Skill 与 RAG 条款检索、规则 + 图谱审计 Demo、AI 治理工作台、可复用 AI 复核方法与千帆工单复盘、实习中的 AI 工具实操、数学建模全国一等奖，以及支撑这些项目的 Prompt 工程、Agent 工作流与 AI Coding 技能栈。</div>
 </div>
 </section>
 <section>
-<h2>AI 复核与证据留痕 · 精选案例集</h2>
+<h2>1. LedgerLens · 内审 Skill 库（开支审核自动化原型）</h2>
+<p class="cnote">个人独立交付 · MIT 开源 · Zenodo 归档 ｜ 已上线百度千帆 AppBuilder v7，已上架「模板案例」</p>
+<div class="item">
+<a href="https://appbuilder.baidu.com/s/f340ij5s">百度千帆 AppBuilder 在线应用（v7 · 模板案例）</a><span class="tail"></span>
+<div class="desc">把报销制度拆成 23 条可执行条款：确定性规则引擎先判超标与异常，条款检索附制度原文，每条意见注明条款编号；模型只做信息提取与意见起草，四条红线强制转人工，结论由人签批并全程留痕。60 张合成单据实测：问题检出 30/30、误报 0/30、红线 4/4、条款检索命中率 100%，规则层约 0.12ms/张。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens">LedgerLens · GitHub 仓库（S1 自动执审 / S2 供应商红线预检 / S3 审核报告生成）</a><span class="tail"></span>
+<div class="desc">确定性规则引擎 × 条款检索引用（参数定标 / 原文引用双通道）× 融合处置；模型先后使用 ERNIE-4.5-Turbo 与 DeepSeek-V4.1-Flash；路线图接 PaddleOCR 票据抽取与爱企查接口。</div>
+</div>
+<div class="item">
+<a href="https://doi.org/10.5281/zenodo.25231432">Zenodo 归档：LedgerLens v1.0.1（DOI）</a><span class="tail"></span>
+<div class="desc">v1.0.1 源码快照与静态项目站，打包为 LedgerLens-v1.0.1.zip；全版本概念 DOI：10.5281/zenodo.25216242。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens/tree/main/docs">原型验证报告 · 游戏公司开支审核场景（docs/）</a><span class="tail"></span>
+<div class="desc">四项指标 + 责任架构（AI = 审核助理、人工签批、四条红线永不自动化）+ 游戏行业三类专属机制（美术外包三单匹配 / 买量与渠道分成勾稽 / 项目生命周期审核尺度）+ 90 天灰度路径。</div>
+</div>
+</section>
+<section>
+<h2>2. 德勤数字化精英挑战赛（2026 Deloitte Digital Camp）</h2>
+<p class="cnote">线上参赛 ｜ AI 辅助财务分析的数据治理、可解释性与质量控制 ｜ Sentinel / Arbiter / 对账工具 / 90 秒演示</p>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/">交互式审计 Demo：Sentinel</a><span class="tail"></span>
+<div class="desc">5 条可调阈值审计规则做异常检测与风险识别（夜间集中下单、多账号共用收货地址等）；关系图谱把 1,571 个账号串成 8 个刷单团伙全部识别；14,891 笔合成订单实测，172 个高风险账号仅 1 个误报，人工逐条复核并留痕。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Arbiter/">AI 治理诊断工作台：Arbiter</a><span class="tail"></span>
+<div class="desc">甲方视角的 AI 治理合规体检：风险画像 → 成熟度雷达 → 人工裁决 → 90 天治理路线图；输出风险清单、整改排序与整改计划，每条建议注明监管依据（SR 11-7 / BCBS 239 / 欧盟《人工智能法案》）。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">演示视频：Sentinel 与 Arbiter 90 秒导览（含讲解字幕）</a><span class="tail"></span>
+<div class="desc">两个作品的完整操作演示与讲解；若在线 Demo 无法打开，可观看此视频。</div>
+</div>
+<p class="desc" style="margin:14px 0 4px"><strong>配套规则自动化 · 银行流水 × 账面逐笔勾稽工具（recon）</strong>：AI Agent 协作生成并加固纯 Python 标准库程序；57 笔合成流水实测，调节后校验差异 0.00，规则自动化，不涉模型。</p>
+<div class="item">
+<a href="datasets/recon-tool/recon_report.html">银行流水 × 账面 逐笔勾稽 · 结果报告</a><span class="tail">（含四类差异台账与银行余额调节表）</span>
+<div class="desc">按参考号精确配对，未命中再按金额 + 户名 + 方向 + 日期（±3 天容差）做 1:1 模糊匹配，剩余记录归入单边台账；输出金额不符、日期错位、重复记账、单边漏记四类差异台账与平衡的银行余额调节表，每条差异均带「人工复核」列。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/recon.py">勾稽工具源码 recon.py</a><span class="tail"></span>
+<div class="desc">纯 Python 标准库实现：零第三方依赖、离线可运行、结果可复现（固定随机种子合成样例数据）；AI Agent 生成与加固代码，人对匹配规则、数据口径与验收标准逐项裁决，并以预先埋入的差异清单（ground truth）做回归验证。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/output/reconciliation.csv">银行余额调节表（CSV）</a><span class="tail"></span>
+<div class="desc">把银行对账单期末余额逐项调节至企业账面期末余额：未达账、银行已记企业未记、金额更正、重复记账分列展示，调整合计与四类差异台账交叉印证（校验差异 0.00）。</div>
+</div>
+</section>
+<section>
+<h2>3. AI 复核与证据留痕 · 精选案例集</h2>
 <p class="cnote">3 个真实案例 + 可复用 AI 复核工作流 ｜ Public 仓库 · GitHub Pages 在线展示 · Source-Available 非商业许可 1.0</p>
 <div class="item">
 <a href="https://kaito-ayano.github.io/ai-review-evidence-kit/">在线展示页：AI 给了答案，谁来签字？——3 个真实案例，带走一套可复用的 AI 复核工作流</a><span class="tail"></span>
@@ -52,8 +101,8 @@
 </div>
 </section>
 <section>
-<h2>1. 华为年报多准则数据集与可视化看板</h2>
-<p class="cnote">个人独立交付 · 2015–2025 十一个财年</p>
+<h2>4. 联合国 ESCAP · 华为年报多准则数据集与可视化看板</h2>
+<p class="cnote">个人独立交付 · 2015–2025 十一个财年 ｜ 多准则财务数据库与可视化数据看板（数据治理底座，不计入 AI 层级）</p>
 <div class="item">
 <a href="datasets/huawei/02_Dashboard/Huawei_2015-2025_Dashboard.html">华为年报交互式可视化看板</a><span class="tail">（2015–2025 · 中/英/俄）</span>
 <div class="desc">覆盖营收利润、资产负债、现金流、比率趋势与非财务指标，6 页签 33 张图表，支持三语切换。</div>
@@ -77,49 +126,6 @@
 <div class="item">
 <a href="datasets/huawei/03_Documentation/Huawei_Coursework_Trilingual_Note.docx">华为财务研究项目说明</a><span class="tail">（三语）</span>
 <div class="desc">数据来源、建库口径与异常披露处理的系统说明，中/英/俄三语撰写。</div>
-</div>
-</section>
-<section>
-<h2>2. 银行流水 × 账面 逐笔勾稽工具（recon）</h2>
-<p class="cnote">AI Agent 协作交付 ｜ 需求定义 → 方案评审 → 实现验证 → 人工复核兜底 ｜ 合成数据（虚构公司「星桥贸易有限公司」）<br>AI 负责逐笔对账找差异，人工负责裁决与复核——这正是会计「银行倒盘 / 银行对账」的完整流程演示。</p>
-<div class="item">
-<a href="datasets/recon-tool/recon_report.html">银行流水 × 账面 逐笔勾稽 · 结果报告</a><span class="tail">（含四类差异台账与银行余额调节表）</span>
-<div class="desc">以「需求定义 → 方案评审 → 实现验证」的 AI Agent 协作流程完成：先按参考号精确配对，未命中再按金额+户名+方向+日期（±3 天容差）做 1:1 模糊匹配，严格保证一笔银行记录只对应一笔账面记录，剩余记录归入单边台账。输出金额不符、日期错位、重复记账、单边四类差异台账与平衡的银行余额调节表，每条差异均带「人工复核」列。</div>
-</div>
-<div class="item">
-<a href="datasets/recon-tool/recon.py">勾稽工具源码 recon.py</a><span class="tail"></span>
-<div class="desc">纯 Python 标准库实现：零第三方依赖、离线可运行、结果可复现（固定随机种子合成样例数据）；关键判定均带注释，差异分类与调节表调整项一一对应。协作方式：AI Agent 生成与加固代码，人对匹配规则、数据口径与验收标准逐项裁决（human-in-the-loop），并以预先埋入的差异清单（ground truth）做回归验证——确保 AI 输出可解释、可审计、可复核。</div>
-</div>
-<div class="item">
-<a href="datasets/recon-tool/output/reconciliation.csv">银行余额调节表（CSV）</a><span class="tail"></span>
-<div class="desc">将银行对账单期末余额逐项调节至企业账面期末余额：未达账、银行已记企业未记、金额更正、重复记账分列展示，调整合计与四类差异台账交叉印证（校验差异 0.00）。调节表与差异台账互为审计证据——任何一个数字都能一路追溯到原始流水，这是审计与核算工作最看重的可追溯性。</div>
-</div>
-</section>
-<section>
-<h2>3. 德勤数字化精英挑战赛（2026 Deloitte Digital Camp）</h2>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Sentinel/">交互式审计 Demo：Sentinel</a><span class="tail"></span>
-<div class="desc">以“规则初筛 → 团伙关系图谱 → 人工复核留痕”还原三段式数字化审计流程；风险阈值可调，复核记录一键导出，合成数据可复现。</div>
-</div>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Arbiter/">AI 治理诊断工作台：Arbiter</a><span class="tail"></span>
-<div class="desc">面向金融机构 AI 治理的诊断工具：风险画像 → 成熟度雷达 → 人工裁决 → 90 天治理路线图；监管映射 SR 11-7、BCBS 239 与欧盟《人工智能法案》。</div>
-</div>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">演示视频：Sentinel 与 Arbiter 90 秒导览（含讲解字幕）</a><span class="tail"></span>
-<div class="desc">两个作品的完整操作演示与讲解；若在线 Demo 无法打开，可观看此视频。</div>
-</div>
-</section>
-<section>
-<h2>4. LedgerLens · 内审 Skill 库（开支审核自动化原型）</h2>
-<p class="cnote">个人独立交付 · 开源 · 合成数据可复现（seed 固定）</p>
-<div class="item">
-<a href="https://github.com/Kaito-Ayano/LedgerLens">LedgerLens · GitHub 仓库（S1 自动执审 / S2 供应商红线预检 / S3 审核报告生成）</a><span class="tail"></span>
-<div class="desc">确定性规则引擎（参数来自 23 条制度条款包）× 条款检索引用（参数定标 / 原文引用双通道）× 融合处置（红线永不自动化、人工签批）。60 张合成报销单实测：问题检出 30/30、误报 0/30、红线捕获 4/4、RAG recall@3 100%；规则层 0.12ms/张。已接入百度千帆知识库，云端命中测试 TOP1 命中（证据入库 docs/evidence/）。</div>
-</div>
-<div class="item">
-<a href="https://github.com/Kaito-Ayano/LedgerLens/tree/main/docs">原型验证报告 · 游戏公司开支审核场景（docs/）</a><span class="tail"></span>
-<div class="desc">四项指标 + 责任架构（AI=审核助理、人工签批、四条红线永不自动化）+ 游戏行业三类专属机制（美术外包三单匹配 / 买量与渠道分成勾稽 / 项目生命周期审核尺度）+ 90 天灰度路径。</div>
 </div>
 </section>
 <section>

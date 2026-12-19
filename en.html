@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Financial Analysis & Data Visualisation Portfolio</title>
+<title>AI for Finance, Risk & Audit · Portfolio</title>
 <style>
   body { font-family: "Times New Roman", "SimSun", "宋体", serif; margin: 0; background: #F6F8FA; color: #16324F; }
   header { background: #16324F; color: #fff; padding: 34px 24px 28px; }
@@ -28,19 +28,68 @@
 <body>
 <header><div class="wrap">
 <div class="lang"><a href="index.html">中文</a> <a href="en.html" class="cur">English</a> <a href="ru.html">Русский</a></div>
-<h1>Financial Analysis & Data Visualisation Portfolio</h1>
-<p class="sub">Financial analysis × data visualisation · datasets, interactive dashboards & business plans</p>
+<h1>AI for Finance, Risk &amp; Audit · Portfolio</h1>
+<p class="sub">Financial analysis × risk control × intelligent audit: automated audit Skills, RAG clause retrieval, audit-trail workflows and trilingual data visualisation</p>
 </div></header><main>
 <section>
 <h2>AI Application Experience · README</h2>
-<p class="cnote">Overview of four AI-assisted projects · for reviewers (web version, view or print)</p>
+<p class="cnote">AI capability map · evidence across L0–L4 · ordered by the Baidu AI Audit Specialist CV narrative (web version, view or print)</p>
 <div class="item">
-<a href="README_AI应用经验.html">AI Application Experience · README: Huawei / reconciliation tool / Deloitte Camp / LightFit</a><span class="tail"></span>
-<div class="desc">Each project follows the same structure — summary, where AI was used, human verification, deliverables and links — showing how AI use progressed from information extraction and runnable programs to full-chain delivery, always with acceptance criteria set before AI acts.</div>
+<a href="README_AI应用经验.html">AI Application Experience · README: LedgerLens / Deloitte Sentinel · Arbiter · AI review / Grant Thornton · Guosen AI practice / modelling first prize</a><span class="tail"></span>
+<div class="desc">Each record follows the same structure — summary, AI capability, human verification, deliverables and links — covering automated audit Skills and RAG clause retrieval, rule + graph audit demos, the AI governance workbench, a reusable AI review method and Qianfan ticket retrospective, AI tool use in internships, the national first prize in mathematical modelling, and the Prompt engineering, Agent workflow and AI Coding stack behind them.</div>
 </div>
 </section>
 <section>
-<h2>AI Review &amp; Evidence Kit · Featured Case Collection</h2>
+<h2>1. LedgerLens · Internal Audit Skill Library (expense audit automation prototype)</h2>
+<p class="cnote">Independent work · MIT open source · Zenodo archive ｜ Live on Baidu Qianfan AppBuilder v7 as a template case</p>
+<div class="item">
+<a href="https://appbuilder.baidu.com/s/f340ij5s">Baidu Qianfan AppBuilder live app (v7 · template case)</a><span class="tail"></span>
+<div class="desc">Turns expense policy into 23 executable clauses: a deterministic rules engine screens overruns and anomalies first, clause retrieval returns the source text, and every finding cites its clause number; the model only extracts information and drafts opinions, four red lines are forced to human review, and conclusions are signed off with a full audit trail. On 60 synthetic expense claims: issues detected 30/30, false positives 0/30, red lines 4/4, clause retrieval hit rate 100%, rules layer about 0.12 ms/claim.</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens">LedgerLens · GitHub repository (S1 automated audit / S2 supplier red-line pre-check / S3 audit report generation)</a><span class="tail"></span>
+<div class="desc">Deterministic rules engine × clause retrieval (parameter calibration / source-text citation channels) × disposition logic; models used include ERNIE-4.5-Turbo and DeepSeek-V4.1-Flash; roadmap connects PaddleOCR receipt extraction and Aiqicha integration.</div>
+</div>
+<div class="item">
+<a href="https://doi.org/10.5281/zenodo.25231432">Zenodo archive: LedgerLens v1.0.1 (DOI)</a><span class="tail"></span>
+<div class="desc">v1.0.1 source snapshot and static project site, packaged as LedgerLens-v1.0.1.zip; all-versions concept DOI: 10.5281/zenodo.25216242.</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens/tree/main/docs">Prototype validation report · games-company expense audit scenario (docs/)</a><span class="tail"></span>
+<div class="desc">Four metrics + responsibility architecture (AI = audit assistant, human sign-off, four red lines never automated) + three games-specific mechanisms (art outsourcing three-way match / user-acquisition and channel revenue-share reconciliation / project-lifecycle audit thresholds) + a 90-day phased rollout.</div>
+</div>
+</section>
+<section>
+<h2>2. Deloitte Digital Camp 2026</h2>
+<p class="cnote">Online entry ｜ Data governance, explainability and quality control for AI-assisted financial analysis ｜ Sentinel / Arbiter / reconciliation tool / 90-second tour</p>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/">Interactive Audit Demo: Sentinel</a><span class="tail"></span>
+<div class="desc">Five adjustable-threshold audit rules detect anomalies and risks (night-time order clustering, multiple accounts sharing a delivery address, etc.); a relationship graph links 1,571 accounts into 8 fraud rings, all identified; tested on 14,891 synthetic orders, 172 high-risk accounts produced only 1 false positive, with item-by-item human review and an audit trail.</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Arbiter/">AI Governance Diagnostic Workbench: Arbiter</a><span class="tail"></span>
+<div class="desc">A client-side AI governance compliance check: risk profiling → maturity radar → human adjudication → 90-day remediation roadmap; outputs a risk register, remediation ranking and plan, with each recommendation citing its regulatory basis (SR 11-7 / BCBS 239 / EU AI Act).</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">Demo Video: Sentinel &amp; Arbiter 90-Second Tour</a><span class="tail"> (subtitled)</span>
+<div class="desc">A full walkthrough of both works; watch this if the live demos do not open.</div>
+</div>
+<p class="desc" style="margin:14px 0 4px"><strong>Supporting rule automation · Bank-Statement × Ledger Reconciliation Tool (recon)</strong>: an AI agent drafted and hardened a pure Python standard-library program; tested on 57 synthetic bank lines, the adjusted reconciliation difference is 0.00 — rule automation with no model involved.</p>
+<div class="item">
+<a href="datasets/recon-tool/recon_report.html">Bank Statement × Ledger Reconciliation · Results Report</a><span class="tail"> (four difference ledgers + reconciliation statement)</span>
+<div class="desc">Reference-number pairing first, then a strict 1:1 fuzzy match on amount + counterparty + direction + date (±3-day tolerance), with unmatched records routed to one-sided ledgers; outputs four difference ledgers (amount mismatch, date shift, duplicates, one-sided omissions) plus a balancing bank reconciliation statement, each entry with a manual-review column.</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/recon.py">Reconciliation Tool Source · recon.py</a><span class="tail"></span>
+<div class="desc">Pure Python standard library: zero third-party dependencies, fully offline, reproducible on fixed-seed synthetic data; the AI agent drafted and hardened the code while the human arbitrated matching rules, data definitions and acceptance criteria (human-in-the-loop), regression-verified against a pre-seeded difference list (ground truth).</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/output/reconciliation.csv">Bank Reconciliation Statement (CSV)</a><span class="tail"></span>
+<div class="desc">Reconciles the bank closing balance to the book closing balance item by item: items in transit, bank-only entries, amount corrections and duplicates listed separately; the adjustment total cross-checks against the four difference ledgers (variance 0.00).</div>
+</div>
+</section>
+<section>
+<h2>3. AI Review &amp; Evidence Tracing · Featured Case Collection</h2>
 <p class="cnote">3 real cases + a reusable AI review workflow ｜ Public repository · GitHub Pages showcase · Source-Available Non-Commercial Licence 1.0</p>
 <div class="item">
 <a href="https://kaito-ayano.github.io/ai-review-evidence-kit/">Online showcase: AI gave the answer — who signs off? · 3 real cases and a reusable AI review workflow</a><span class="tail"></span>
@@ -52,8 +101,8 @@
 </div>
 </section>
 <section>
-<h2>1. Huawei Multi-Standard Annual-Report Dataset & Visualisation Dashboard</h2>
-<p class="cnote">Personal delivery · eleven fiscal years 2015–2025</p>
+<h2>4. UN ESCAP · Huawei Multi-Standard Annual-Report Dataset &amp; Visualisation Dashboard</h2>
+<p class="cnote">Independent work · eleven fiscal years 2015–2025 ｜ multi-standard financial database and visualisation dashboard (data-governance foundation, not counted as an AI layer)</p>
 <div class="item">
 <a href="datasets/huawei/02_Dashboard/Huawei_2015-2025_Dashboard.html">Huawei Annual-Report Interactive Dashboard</a><span class="tail"> (2015–2025 · CN/EN/RU)</span>
 <div class="desc">Revenue and profit, balance sheet, cash flow, ratio trends and non-financial metrics across 6 tabs and 33 charts, in three languages.</div>
@@ -80,38 +129,7 @@
 </div>
 </section>
 <section>
-<h2>2. Bank-Statement × Ledger Reconciliation Tool (recon)</h2>
-<p class="cnote">AI-agent collaboration · delivery & acceptance ｜ Requirement definition → plan review → implementation & verification → human sign-off ｜ Synthetic data (fictional "Xingqiao Trading Co., Ltd.")<br>AI does the line-by-line matching and flags the differences; humans arbitrate and review — a full walkthrough of the bank-reconciliation workflow in accounting.</p>
-<div class="item">
-<a href="datasets/recon-tool/recon_report.html">Bank Statement × Ledger Reconciliation · Results Report</a><span class="tail"> (four difference ledgers + reconciliation statement)</span>
-<div class="desc">Completed through an AI-agent workflow of requirement definition → plan review → implementation & verification: reference-number pairing first, then a strict 1:1 fuzzy match on amount + counterparty + direction + date (±3-day tolerance), with unmatched records routed to one-sided ledgers — one bank record maps to exactly one book record. Outputs four difference ledgers (amount mismatch, date shift, duplicates, one-sided) plus a balancing bank reconciliation statement, each entry with a manual-review column.</div>
-</div>
-<div class="item">
-<a href="datasets/recon-tool/recon.py">Reconciliation Tool Source · recon.py</a><span class="tail"></span>
-<div class="desc">Pure Python standard library: zero third-party dependencies, fully offline, reproducible on fixed-seed synthetic data; key decision rules are commented, and difference classifications map one-to-one to the reconciliation adjustments. The AI agent drafted and hardened the code, while the human arbitrated matching rules, data definitions and acceptance criteria (human-in-the-loop), regression-verified against a pre-seeded difference list (ground truth) — keeping the AI output explainable, auditable and reviewable.</div>
-</div>
-<div class="item">
-<a href="datasets/recon-tool/output/reconciliation.csv">Bank Reconciliation Statement (CSV)</a><span class="tail"></span>
-<div class="desc">Reconciles the bank closing balance to the book closing balance item by item: items in transit, bank-only entries, amount corrections and duplicates listed separately; the adjustment total cross-checks against the four difference ledgers (variance 0.00). The statement and the ledgers serve as audit evidence for each other — every figure traces back to the raw bank lines, the traceability audit and accounting work depend on.</div>
-</div>
-</section>
-<section>
-<h2>3. Deloitte Digital Camp 2026</h2>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Sentinel/">Interactive Audit Demo: Sentinel</a><span class="tail"></span>
-<div class="desc">A three-stage digital audit workflow — rule-based screening, fraud-ring graph, documented human review; adjustable thresholds, one-click export of review logs, reproducible synthetic data.</div>
-</div>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Arbiter/">AI Governance Diagnostic Workbench: Arbiter</a><span class="tail"></span>
-<div class="desc">A diagnostic tool for AI governance in financial institutions: risk profile, maturity radar, human adjudication and a 90-day roadmap; mapped to SR 11-7, BCBS 239 and the EU AI Act.</div>
-</div>
-<div class="item">
-<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">Demo Video: Sentinel & Arbiter 90-Second Tour</a><span class="tail"> (subtitled)</span>
-<div class="desc">A full walkthrough of both works; watch this if the live demos do not open.</div>
-</div>
-</section>
-<section>
-<h2>4. China International College Students' Innovation Competition (Central Asia) · LightFit</h2>
+<h2>5. China International College Students' Innovation Competition (Central Asia) · LightFit</h2>
 <div class="item">
 <a href="lightfit-app/demo/lightfit_v8.4.3_demo.html">LightFit v8.4.3 Standalone Demo</a><span class="tail"></span>
 <div class="desc">A complete interactive demo of the everyday health-management platform; five languages (Chinese, English, Russian, Kazakh, Korean); opens directly in a browser, no installation required.</div>
@@ -139,13 +157,13 @@
 </div>
 </section>
 <section>
-<h2>5. Further Financial Analysis Practice</h2>
+<h2>6. Further Financial Analysis Practice</h2>
 <div class="item">
 <a href="datasets/mihoyo/02_Dashboard/miHoYo_Dashboard.html">miHoYo 2014–2025 Financial Analysis Dashboard</a><span class="tail"></span>
 <div class="desc">A decade of financial performance at a growth-stage games company: revenue mix, R&D intensity and profit trends.</div>
 </div>
 <div class="item">
-<a href="datasets/mihoyo/01_Excel/miHoYo_Financial_Analysis_2014-2025.xlsx">miHoYo Financial Workbook & Raw Data</a><span class="tail"></span>
+<a href="datasets/mihoyo/01_Excel/miHoYo_Financial_Analysis_2014-2025.xlsx">miHoYo Financial Workbook &amp; Raw Data</a><span class="tail"></span>
 <div class="desc">The full data layer and calculations; results are reproducible and verifiable (machine-readable JSON included).</div>
 </div>
 </section>
