@@ -77,6 +77,34 @@
   .muted { color: #5a6b7b; }
   .small { font-size: 13px; }
   .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tabcode {
+    margin: 4px 0 10px; background: #F6F8FA; border: 1px solid #D8E0E8;
+    border-radius: 8px; overflow: hidden;
+  }
+  .tabcode-bar {
+    display: flex; align-items: center; gap: 6px; padding: 7px 12px;
+    background: #EEF2F6; border-bottom: 1px solid #D8E0E8;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Microsoft YaHei", monospace;
+    font-size: 11.5px; color: #5a6b7b; letter-spacing: .03em;
+  }
+  .tabcode-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C4CFDA; display: inline-block; flex: 0 0 auto; }
+  .tabcode-bar span { margin-left: 5px; }
+  pre.tabcode-pre {
+    margin: 0; padding: 13px 16px 15px; overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Microsoft YaHei", monospace;
+    font-size: 13px; line-height: 1.82; color: #16324F;
+    tab-size: 4; -moz-tab-size: 4; white-space: pre;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  pre.tabcode-pre code { font: inherit; color: inherit; background: none; padding: 0; border: 0; white-space: inherit; tab-size: 4; }
+  .tc-head { color: #16324F; font-weight: 800; letter-spacing: .04em; }
+  .tc-dim { color: #6a7c8c; }
+  .tc-num { color: #0E7C7B; font-weight: 700; }
+  .tc-key { color: #0E7C7B; font-weight: 700; }
+  .tc-line { color: #93A5B5; }
+  @media (max-width: 560px) {
+    pre.tabcode-pre { font-size: 11.6px; padding: 11px 9px 12px; line-height: 1.8; }
+  }
   footer { text-align: center; font-size: 12px; color: #5a6b7b; padding: 16px 0 26px; }
   footer a { color: #5a6b7b; }
   @media (max-width: 640px) {
@@ -121,12 +149,52 @@
 
 <main>
   <div class="callout">
-    <p><strong>摘要</strong>　按从「用 AI 工具」到「做 AI 项目」的顺序整理：LedgerLens 报销审核 → 德勤数字化精英挑战赛（刷单排查 Sentinel / AI 合规自查 Arbiter / 流水对账 recon / AI 复核方法包 / 千帆工单复盘）→ 年报数据治理与可视化 → 致同 / 国信证券实习中的 AI 工具实操 → 数学建模全国一等奖 → 技能栈。每个项目都说明做了什么、AI 帮到哪一步、人怎么复核、最后得到什么结果。</p>
-    <p><svg class="ic" style="width:15px;height:15px;vertical-align:-2px"><use href="#i-github"/></svg> 更多详细内容（看板、Demo、源码）以及其他作品见我的 GitHub 目录页：<a class="gh" href="https://kaito-ayano.github.io/">kaito-ayano.github.io</a></p>
+    <div class="tabcode">
+      <div class="tabcode-bar"><i></i><i></i><i></i><span>README / 摘要</span></div>
+      <pre class="tabcode-pre"><code><span class="tc-head">【摘要】</span>
+<span class="tc-dim"># 从「用 AI 工具」到「做 AI 项目」</span>
+
+<span class="tc-num">01</span>	LedgerLens 报销审核
+<span class="tc-num">02</span>	德勤数字化精英挑战赛
+		<span class="tc-line">├─</span> 刷单排查 Sentinel
+		<span class="tc-line">├─</span> AI 合规自查 Arbiter
+		<span class="tc-line">├─</span> 流水对账 recon
+		<span class="tc-line">├─</span> AI 复核方法包
+		<span class="tc-line">└─</span> 千帆工单复盘
+<span class="tc-num">03</span>	年报数据治理与可视化
+<span class="tc-num">04</span>	致同 / 国信证券实习中的 AI 工具实操
+<span class="tc-num">05</span>	数学建模全国一等奖
+<span class="tc-num">06</span>	技能栈
+
+<span class="tc-dim">每个项目写清四件事：</span>
+	做了什么 / AI 帮到哪一步
+	人怎么复核 / 最后得到什么结果</code></pre>
+    </div>
+    <p style="margin:10px 0 0"><svg class="ic" style="width:15px;height:15px;vertical-align:-2px"><use href="#i-github"/></svg> 更多详细内容（看板、Demo、源码）以及其他作品见我的 GitHub 目录页：<a class="gh" href="https://kaito-ayano.github.io/">kaito-ayano.github.io</a></p>
   </div>
 
   <div class="callout">
-    <p><strong>能力层级</strong>　用 L0–L4 五个层级标出每项作品里 AI 用到了什么程度：L0 用 AI 工具（致同底稿翻译、国信公告与财报信息提取）｜ L1 搭应用（提示词、多步骤 Agent、千帆 AppBuilder）｜ L2 设计方案（LedgerLens、Sentinel、按制度原文检索 RAG）｜ L3 做治理（Arbiter、AI 复核方法包、千帆工单复盘）｜ L4 做算法（全国大学生数学建模一等奖）｜ L5 做研究暂空白。</p>
+    <div class="tabcode">
+      <div class="tabcode-bar"><i></i><i></i><i></i><span>README / 能力层级</span></div>
+      <pre class="tabcode-pre"><code><span class="tc-head">【能力层级】</span>
+<span class="tc-dim"># 用 L0–L4 五个层级标出每项作品里 AI 用到了什么程度</span>
+
+<span class="tc-key">L0</span>	用 AI 工具
+		<span class="tc-line">├─</span> 致同底稿翻译
+		<span class="tc-line">└─</span> 国信公告与财报信息提取
+<span class="tc-key">L1</span>	搭应用
+		<span class="tc-line">├─</span> 提示词 / 多步骤 Agent
+		<span class="tc-line">└─</span> 千帆 AppBuilder
+<span class="tc-key">L2</span>	设计方案
+		<span class="tc-line">├─</span> LedgerLens / Sentinel
+		<span class="tc-line">└─</span> 按制度原文检索 RAG
+<span class="tc-key">L3</span>	做治理
+		<span class="tc-line">├─</span> Arbiter / AI 复核方法包
+		<span class="tc-line">└─</span> 千帆工单复盘
+<span class="tc-key">L4</span>	做算法
+		<span class="tc-line">└─</span> 全国大学生数学建模一等奖
+<span class="tc-key">L5</span>	做研究（暂空白）</code></pre>
+    </div>
   </div>
 
   <section class="card item-card">
