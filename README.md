@@ -1,7 +1,8 @@
 # Kaito Ayano · Portfolio Repository
 
-Repository of public portfolio materials. The landing page (this repo root) is pending
-final UI design; asset contents are maintained here meanwhile.
+Repository of public portfolio materials. The landing page at repo root is the single-file
+AI audit & finance portfolio (`index.html`); `directory.html` keeps the legacy directory view
+linking the English/Russian pages and dataset assets.
 
 ## Privacy & identity policy
 
@@ -23,6 +24,8 @@ final UI design; asset contents are maintained here meanwhile.
 
 | Path | Content |
 |---|---|
+| `index.html` | Single-file AI audit & finance portfolio landing page (root entry) |
+| `directory.html` | Legacy directory page (EN/RU entries and dataset links) |
 | `datasets/huawei/` | Huawei 2015-2025 annual reports: four lingua workbooks (CN/EN/RU-IFRS/RU-RAS), interactive dashboard (HTML + ECharts), trilingual coursework note |
 | `datasets/mihoyo/` | miHoYo financial analysis 2014-2025: workbook, dashboard, data JSON |
 | `datasets/lightfit-dashboard/` | LightFit competition dashboard (innovation competition, Central Asia edition) |
@@ -31,6 +34,6 @@ final UI design; asset contents are maintained here meanwhile.
 
 ## Roadmap
 
-- [ ] Landing page UI (finance white/navy theme), pending style approval
+- [x] Landing page UI — single-file AI audit & finance portfolio at repo root
 - [ ] Data-set dashboards linked from the landing page
 - [ ] Link dataset links replace any third-party file hosts

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财务、风控与审计实践作品集</title>
+<style>
+  body { font-family: "Times New Roman", "SimSun", "宋体", serif; margin: 0; background: #F6F8FA; color: #16324F; }
+  header { background: #16324F; color: #fff; padding: 34px 24px 28px; }
+  .wrap { max-width: 860px; margin: 0 auto; position: relative; }
+  .lang { position: absolute; top: 0; right: 0; font-size: 13px; }
+  .lang a { color: #cfe0ee; text-decoration: none; margin-left: 12px; }
+  .lang a.cur { color: #fff; font-weight: bold; border-bottom: 2px solid #3ECFA8; padding-bottom: 2px; }
+  h1 { margin: 0 0 8px; font-size: 26px; }
+  .sub { margin: 0; opacity: .85; font-size: 14px; line-height: 1.6; }
+  main { max-width: 860px; margin: 0 auto; padding: 22px 24px; }
+  .lead { background: #fff; border: 1px solid #D8E0E8; border-left: 4px solid #3ECFA8; border-radius: 10px; padding: 12px 16px; margin: 0; font-size: 13.5px; line-height: 1.65; color: #33526B; }
+  section { background: #fff; border: 1px solid #D8E0E8; border-radius: 10px; padding: 16px 22px; margin: 16px 0; }
+  h2 { font-size: 18px; margin: 0 0 2px; }
+  .cnote { font-size: 12px; color: #5a6b7b; margin: 0 0 10px; line-height: 1.55; }
+  .item { margin: 13px 0; }
+  .item a { font-size: 15.5px; font-weight: bold; color: #0E7C7B; text-decoration: none; }
+  .item a:hover { text-decoration: underline; }
+  .item .tail { font-size: 13.5px; color: #16324F; }
+  .desc { font-size: 13px; color: #5a6b7b; margin-top: 2px; line-height: 1.55; }
+  .desc strong { color: #16324F; }
+  footer { text-align: center; font-size: 12px; color: #5a6b7b; padding: 18px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="lang"><a href="directory.html" class="cur">中文</a> <a href="en.html">English</a> <a href="ru.html">Русский</a></div>
+<h1>财务、风控与审计实践作品集</h1>
+<p class="sub">面向财务 BP、风控、审计、数据分析与复合背景岗位：报销审核、刷单排查、银行对账、年报整理和可视化，每个项目附做法、复核方式与可打开的结果</p>
+</div></header><main>
+<p class="lead"><strong>怎么看这份作品集：</strong>先看「AI 应用经验 · README」了解整体能力，再按编号看 6 组具体作品。每个项目都说明解决了什么问题、用了什么方法、人工怎么复核、最后得到什么结果；没有技术背景也能直接读懂。</p>
+<section>
+<h2>先看全貌：AI 应用经验 · README</h2>
+<p class="cnote">9 张卡片 ｜ 按从「用 AI 工具」到「做 AI 项目」的顺序整理 ｜ 每张写明做了什么、AI 帮到哪一步、人怎么复核、结果如何（网页版可直接浏览或打印）</p>
+<div class="item">
+<a href="README_AI应用经验.html">AI 应用经验 · README：报销审核、刷单排查、AI 治理、流水对账、年报整理、实习实操与数模</a><span class="tail"></span>
+<div class="desc">从「用 AI 工具」到「自己设计算法」分为五个层级（L0–L4），每个层级都有具体作品可点开：LedgerLens 报销审核、德勤比赛中的 Sentinel / Arbiter / AI 复核方法包 / recon 对账、致同和国信证券实习里的 AI 用法、全国大学生数学建模一等奖，以及支撑这些项目的提示词写法、多步骤 Agent 流程、按制度原文检索（RAG）和数据处理技能。</div>
+</div>
+</section>
+<section>
+<h2>1. LedgerLens · 报销单自动审核工具</h2>
+<p class="cnote">个人独立完成 ｜ 已上线百度千帆 AppBuilder，可在线试用 ｜ MIT 开源 · Zenodo 存档</p>
+<div class="item">
+<a href="https://appbuilder.baidu.com/s/f340ij5s">在线试用：LedgerLens 报销审核（百度千帆 AppBuilder）</a><span class="tail">（v7 · 模板案例）</span>
+<div class="desc">把公司报销制度拆成 23 条可以直接检查的规则。输入一张报销单，工具先按规则检查金额、标准、票据和异常，再附上对应的制度原文和条款编号；大模型只负责提取票面信息、起草审核意见，不直接拍板，四条红线一律转人工，最终结论由人签批并全程留痕。用 60 张模拟单据测试：30 张有问题的单据全部找出，30 张正常单据 0 误报，4 条红线全部识别，条款检索命中率 100%，规则检查约 0.12 毫秒/张。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens">GitHub 仓库：LedgerLens（含审核规则、流程和说明）</a><span class="tail"></span>
+<div class="desc">包含三类可复用的审核模块：自动审核报销单、供应商红线预检、生成审核报告。模型先后使用 ERNIE-4.5-Turbo 和 DeepSeek-V4.1-Flash，后续计划接入 PaddleOCR 识别票据、爱企查查询供应商信息。</div>
+</div>
+<div class="item">
+<a href="https://doi.org/10.5281/zenodo.25231432">Zenodo 存档：LedgerLens v1.0.1（带 DOI，可引用）</a><span class="tail"></span>
+<div class="desc">保存 v1.0.1 源码和项目网页快照；所有版本共用 DOI：10.5281/zenodo.25216242。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LedgerLens/tree/main/docs">原型验证报告：游戏公司报销审核场景</a><span class="tail"></span>
+<div class="desc">说明四项测试指标、人和 AI 的分工（AI 只做审核助理，最终由人签批，四条红线不自动化），以及游戏公司常见的三类特殊场景（美术外包三单匹配、买量投放与渠道分成核对、按项目周期调整审核尺度）和 90 天试运行计划。</div>
+</div>
+</section>
+<section>
+<h2>2. 德勤数字化精英挑战赛（2026）：刷单排查、AI 合规自查与流水对账</h2>
+<p class="cnote">线上参赛 ｜ 围绕「用 AI 做财务分析，数据怎么管、结论怎么信、出错怎么办」完成四件作品 ｜ 含 90 秒演示</p>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/">刷单排查演示：Sentinel（可交互）</a><span class="tail"></span>
+<div class="desc">针对电商刷单做的审计小工具。可按夜间集中下单、多个账号共用收货地址等情况调整判断标准，把可疑账号筛出来；同时用关系图把 1,571 个账号按关联关系串成 8 个刷单团伙，全部识别。用 14,891 笔模拟订单测试，圈出 172 个高风险账号，其中只有 1 个误报，并支持逐条人工复核、导出复核记录。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Arbiter/">企业 AI 合规自查工作台：Arbiter（可交互）</a><span class="tail"></span>
+<div class="desc">从企业使用 AI 的角度做一份合规「体检」：先看风险点，再用雷达图给各维度打分，由人决定整改先后，最后生成 90 天整改计划。输出风险清单、整改排序和行动方案，每条建议都标注对应监管要求（SR 11-7、BCBS 239、欧盟《人工智能法案》），方便业务和风控一起看。</div>
+</div>
+<div class="item">
+<a href="https://kaito-ayano.github.io/Sentinel/media/demo-90s.mp4">90 秒演示视频：Sentinel 与 Arbiter 怎么用（带讲解字幕）</a><span class="tail"></span>
+<div class="desc">把两个作品从头到尾操作一遍；如果线上演示页打不开，可以直接看视频。</div>
+</div>
+<p class="desc" style="margin:14px 0 4px"><strong>配套对账工具：银行流水和公司账面逐笔核对（recon）。</strong>用 Python 写的小程序，先按交易参考号找同一笔，找不到再按「金额、对方户名、收付方向、日期前后 3 天内」做一对一匹配；对不上的分别列出来，最后生成四类差异清单和银行余额调节表。用 57 笔模拟流水测试，调整后的差额为 0.00；每条差异都保留「人工复核」列。</p>
+<div class="item">
+<a href="datasets/recon-tool/recon_report.html">对账结果样例（含四类差异和余额调节表）</a><span class="tail"></span>
+<div class="desc">列出金额不符、日期错位、重复记账、单边漏记四类差异，并生成能配平的银行余额调节表，每条记录都带人工复核栏。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/recon.py">对账脚本 recon.py</a><span class="tail"></span>
+<div class="desc">只用 Python 自带库，不装第三方插件，离线就能运行；数据固定随机种子，结果可以复现。脚本由 AI 协助生成并加固，匹配规则、数据口径和验收标准由我逐项确认，先用预先埋好的差异清单做回归测试。</div>
+</div>
+<div class="item">
+<a href="datasets/recon-tool/output/reconciliation.csv">银行余额调节表（CSV）</a><span class="tail"></span>
+<div class="desc">把银行对账单余额和企业账面余额逐项调平：未达账、银行已记企业未记、金额更正、重复记账分开列，调整合计与四类差异清单能对上（差异 0.00）。</div>
+</div>
+</section>
+<section>
+<h2>3. AI 复核与证据留痕：3 个真实例子</h2>
+<p class="cnote">3 个实际案例 + 一套可套用的复核流程 ｜ 公开仓库与在线展示页 ｜ 非商业使用需署名</p>
+<div class="item">
+<a href="https://kaito-ayano.github.io/ai-review-evidence-kit/">在线展示：AI 给了答案，谁负责签字？——3 个真实案例与可复用复核流程</a><span class="tail"></span>
+<div class="desc">用三个例子讲清楚「AI 给建议、人签字负责」：① 百度智能云千帆 Edge 白屏工单，通过同账号换浏览器、无痕窗口、换网络、看响应头等方式确认是本地缓存问题；② 数学建模论文里人工否决 AI 推荐值并回源重算；③ APMCM 模拟正式同行评审。页面附 29 条证据编号、240 行文件校验值（哈希）和可以直接套用的复核流程、角色分工与交接模板；HR/面试官可直接阅读，技术同行可按许可复现。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/ai-review-evidence-kit">GitHub 公开仓库：ai-review-evidence-kit</a><span class="tail">（含 LICENSE、README、portfolio/ 与 docs/）</span>
+<div class="desc">共 252 个文件：portfolio/ 是公开案例版（241 个文件，含证据清单和哈希校验清单），docs/ 是展示页面。使用非商业许可 1.0：可署名非商业复现，商业使用或用于招聘 / 面试 / 案例分析采集方案需提前书面许可，申请入口在 Issues 模板。</div>
+</div>
+</section>
+<section>
+<h2>4. 年报数据整理与可视化：华为 2015–2025 多准则数据</h2>
+<p class="cnote">个人独立完成 ｜ 2015–2025 共 11 个财年 ｜ 把不同会计准则、不同语言的年报整理成能直接对比的数据表和看板（属于数据治理 / 分析，不计入 AI 层级）</p>
+<div class="item">
+<a href="datasets/huawei/02_Dashboard/Huawei_2015-2025_Dashboard.html">交互式看板：华为 2015–2025 年报数据（中 / 英 / 俄）</a><span class="tail"></span>
+<div class="desc">汇总营收和利润、资产负债、现金流、关键财务比率与 ESG 指标，6 个页签、33 张图，可切换中 / 英 / 俄三种语言。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/01_CN_IFRS_Huawei_Annual_Reports_2015-2025.xlsx">华为年报数据库：中文 IFRS 工作簿</a><span class="tail"></span>
+<div class="desc">整理 2015–2025 共 11 个财年的三大报表和附注科目，17 张表统一格式，包含 28 项财务指标和 19 项 ESG 指标。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/02_EN_IFRS_Huawei_Annual_Reports_2015-2025.xlsx">华为年报数据库：英文 IFRS 工作簿</a><span class="tail"></span>
+<div class="desc">和中文版结构一致，方便中英对照阅读与核对。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/03_RU-A_IFRS_Huawei_Годовые_отчёты_2015-2025_МСФО.xlsx">华为年报数据库：俄文 МСФО（IFRS）工作簿</a><span class="tail"></span>
+<div class="desc">俄文版国际财务报告准则口径，方便中亚地区读者查看和对照。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/01_Excel/04_RU-B_РСБУ_Huawei_Бухгалтерский_баланс.xlsx">华为年报数据库：俄文 РСБУ（俄罗斯法定准则）工作簿</a><span class="tail"></span>
+<div class="desc">俄罗斯法定会计准则口径，可与 IFRS 版并列比较不同准则下的数字差异。</div>
+</div>
+<div class="item">
+<a href="datasets/huawei/03_Documentation/Huawei_Coursework_Trilingual_Note.docx">项目说明：数据来源、建库口径与异常披露处理（中 / 英 / 俄三语）</a><span class="tail"></span>
+<div class="desc">说明数据来自哪些年报、各张表的字段口径，以及遇到披露口径不一致时怎么处理。</div>
+</div>
+</section>
+<section>
+<h2>5. 轻体 LightFit · 面向普通人的运动与体态管理 App</h2>
+<p class="cnote">中国国际大学生创新大赛（中亚赛区）参赛作品 ｜ 一款面向普通人的运动与体态管理 App：填问卷生成训练计划，提供运动库、训练记录、AI 拍照体态检测和 AI 健康顾问 ｜ 支持中 / 英 / 俄 / 哈萨克 / 韩五种语言</p>
+<div class="item">
+<a href="lightfit-app/demo/lightfit_v8.4.3_demo.html">网页版演示：LightFit v8.4.3（浏览器直接打开，无需安装）</a><span class="tail"></span>
+<div class="desc">完整走一遍 App 的主要界面和操作：填写运动基础与身体情况问卷、浏览运动库、查看训练计划与训练记录、试用 AI 拍照体态检测和 AI 健康顾问，可切换五种语言。</div>
+</div>
+<div class="item">
+<a href="datasets/lightfit-dashboard/LightFit_Dashboard.html">LightFit 数据看板（交互图表）</a><span class="tail"></span>
+<div class="desc">展示产品用户、训练与体态相关数据的可视化看板，中英双语图表可交互查看。</div>
+</div>
+<div class="item">
+<a href="datasets/lightfit-dashboard/LightFit_Dashboard.pdf">LightFit 数据看板（PDF 竞赛版）</a><span class="tail"></span>
+<div class="desc">竞赛提交版数据看板 PDF，共 14 页中英双语图表，可直接下载阅读。</div>
+</div>
+<div class="item">
+<a href="business-plan/LightFit-Business-Plan-CN.pdf">LightFit 商业计划书（中文 PDF）</a><span class="tail"></span>
+<div class="desc">面向中亚市场的运动健康 App 商业计划书，说明目标用户、产品功能、市场分析和运营计划（竞赛提交件）。</div>
+</div>
+<div class="item">
+<a href="business-plan/LightFit-Business-Plan-En.pdf">LightFit 商业计划书（英文 PDF）</a><span class="tail"></span>
+<div class="desc">英文版商业计划书，覆盖市场分析、产品设计和运营策略；仓库里也有 PPTX 源文件。</div>
+</div>
+<div class="item">
+<a href="https://github.com/Kaito-Ayano/LightFit-Android">GitHub 源码：LightFit Android 版（Java）</a><span class="tail"></span>
+<div class="desc">安卓版 App：支持五种语言，在手机本地完成 AI 体态识别，用 AES-256 加密保存本地数据；从需求梳理到可安装的 App 完整做完。</div>
+</div>
+</section>
+<section>
+<h2>6. 财务分析练习：miHoYo 2014–2025</h2>
+<p class="cnote">个人练习 ｜ 基于公开披露资料整理 ｜ 工作簿保留原始数据与计算过程，可复算、可核对</p>
+<div class="item">
+<a href="datasets/mihoyo/02_Dashboard/miHoYo_Dashboard.html">miHoYo 2014–2025 财务分析看板</a><span class="tail"></span>
+<div class="desc">把游戏公司十余年的公开财务数据做成图表：看收入结构、研发投入和利润怎么变化，适合快速了解一家内容型公司的财务特点。</div>
+</div>
+<div class="item">
+<a href="datasets/mihoyo/01_Excel/miHoYo_Financial_Analysis_2014-2025.xlsx">miHoYo 财务分析工作簿与原始数据</a><span class="tail"></span>
+<div class="desc">保留完整原始数据、计算公式和整理过程，另附机读 JSON，结果可以复算、核对。</div>
+</div>
+</section>
+<footer>© Kaito Ayano · 保留所有权利 / All rights reserved</footer>
+</main></body></html>
