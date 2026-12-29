@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -471,6 +471,22 @@
   .theme-toggle .icon-moon { display: none; }
   html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
   html[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+  /* ---------- Language switch ---------- */
+  .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(8,20,23,.75); }
+  .lang-btn { appearance: none; border: 0; border-radius: 999px; padding: 4px 9px; background: transparent; color: var(--text-dim); font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; line-height: 1.2; cursor: pointer; transition: background .16s ease, color .16s ease, box-shadow .16s ease; }
+  .lang-btn:hover, .lang-btn:focus-visible { color: var(--cyan-strong); background: rgba(10,186,181,.12); }
+  .lang-btn[aria-pressed="true"] { background: var(--cyan); color: #031014; box-shadow: 0 0 14px rgba(31,207,201,.28); }
+  html[data-theme="light"] .lang-switch { background: rgba(255,255,255,.82); }
+  html[data-theme="light"] .lang-btn { color: var(--text-soft); }
+  html[data-theme="light"] .lang-btn[aria-pressed="true"] { background: var(--cyan); color: #fff; }
+  html[data-lang="zh"] #page-contract .contract-grid table { table-layout: fixed; min-width: 640px; }
+  html[data-lang="zh"] #page-contract .contract-grid th:nth-child(1),
+  html[data-lang="zh"] #page-contract .contract-grid td:nth-child(1) { width: 28%; }
+  html[data-lang="zh"] #page-contract .contract-grid th:nth-child(2),
+  html[data-lang="zh"] #page-contract .contract-grid td:nth-child(2) { width: 25%; }
+  html[data-lang="zh"] #page-contract .contract-grid th:nth-child(3),
+  html[data-lang="zh"] #page-contract .contract-grid td:nth-child(3) { width: 47%; }
 
   /* ---------- Tactical operations deck ---------- */
   .tac-hero {
@@ -2108,13 +2124,17 @@
     <header class="topbar">
       <div class="crumb"><span class="prompt">~/evidence-gate/</span><span id="crumbText">overview</span></div>
       <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
         <div class="top-chips">
           <span class="top-chip"><span class="dot"></span> deterministic</span>
           <span class="top-chip"><span class="dot cyan"></span> read-only</span>
           <button class="top-chip top-chip-btn" id="syntheticChip" type="button" data-goto="boundaries" aria-label="Synthetic data — what is verified and what is not. Open Boundaries and Verify."><span class="dot cyan"></span> synthetic data <span class="chip-info" aria-hidden="true">i</span></button>
         </div>
         <button class="hotspot-toggle" id="hotspotToggle" type="button" aria-pressed="false" aria-label="Reveal all clickable hotspots" aria-keyshortcuts="H">
-          <span class="hotspot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg></span>
+          <span class="hotspot-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="2.2"/><path d="M12 8.4v1.4M12 14.2v1.4M8.4 12h1.4M14.2 12h1.4"/></svg></span>
           <span class="hotspot-label">Hotspots</span><kbd>H</kbd>
         </button>
         <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode">
@@ -2141,8 +2161,8 @@
           <div class="tac-copy">
             <div class="eyebrow"><span class="line"></span> QwenPaw Plugin Track · Type tool · v0.2.0</div>
             <div class="hero-kicker">EVIDENCEGATE // PRE-AUDIT DEFENSE GRID</div>
-            <h1 translate="no" class="notranslate">Evidence first.<br><span class="accent">Approval never automatic.</span></h1>
-            <p class="lead">EvidenceGate gives a finance agent seven deterministic tools to check scope, retrieve controlled standards and company policy, verify citations and assemble a human review packet. The host model can propose. The evidence gate decides what is provable — and a human decides what happens next.</p>
+            <h1 translate="no" class="notranslate" data-i18n-html="hero.title">Evidence first.<br><span class="accent">Approval never automatic.</span></h1>
+            <p class="lead" data-i18n-html="overview.lead">EvidenceGate gives a finance agent seven deterministic tools to check scope, retrieve controlled standards and company policy, verify citations and assemble a human review packet. The host model can propose. The evidence gate decides what is provable — and a human decides what happens next.</p>
             <div class="hero-actions">
               <button class="btn" data-goto="console">
                 <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M13 7.5l4.5 4.5-4.5 4.5"/></svg>
@@ -2389,7 +2409,7 @@
               <button class="pbar" type="button" data-tool-open="verify_citations" aria-label="Stage 06 verify_citations"><i style="--h:48%;--d:6"></i><span>06</span></button>
               <button class="pbar human" type="button" data-tool-open="build_review_packet" aria-label="Stage 07 build_review_packet: hands off to a human"><i style="--h:38%;--d:7"></i><span>07</span></button>
             </div>
-            <div class="pulse-note"><b>07</b> lands at a human desk — never at an approve button.</div>
+            <div class="pulse-note" data-i18n-html="overview.pulse"><b>07</b> lands at a human desk — never at an approve button.</div>
           </div>
 
           <div class="dash-card telemetry-card">
@@ -2525,7 +2545,7 @@
           <div>
             <div class="kicker">02 / Gate states</div>
             <h2>Four possible exits. One rule: a human decides.</h2>
-            <p>Every status keeps <span class="mono">auto_approve_blocked</span> and <span class="mono">human_decision_required</span> at true.</p>
+            <p data-i18n-html="overview.gate-states-note">Every status keeps <span class="mono">auto_approve_blocked</span> and <span class="mono">human_decision_required</span> at true.</p>
           </div>
           <span class="pill cyan">human_decision_required = true</span>
         </div>
@@ -2612,15 +2632,15 @@
         <div class="grid-3">
           <div class="panel glow">
             <h3><span class="tag">01</span> Grounded, not guessed</h3>
-            <p class="muted">Standards, policy cards and claims come from bundled controlled JSON. A named standard outside the library returns <span class="tag">not_in_library</span>; the plugin never fills the gap with a plausible neighbour.</p>
+            <p class="muted" data-i18n-html="overview.grounded">Standards, policy cards and claims come from bundled controlled JSON. A named standard outside the library returns <span class="tag">not_in_library</span>; the plugin never fills the gap with a plausible neighbour.</p>
           </div>
           <div class="panel glow">
             <h3><span class="tag">02</span> Cited, then checked</h3>
-            <p class="muted">Citations are checked against their slots: <span class="tag">SUPPORTED</span>, <span class="tag amber">WRONG_SLOT</span>, <span class="tag red">MISSING</span> or <span class="tag">NOT_APPLICABLE</span>. A missing attachment is surfaced, not smoothed over.</p>
+            <p class="muted" data-i18n-html="overview.cited">Citations are checked against their slots: <span class="tag">SUPPORTED</span>, <span class="tag amber">WRONG_SLOT</span>, <span class="tag red">MISSING</span> or <span class="tag">NOT_APPLICABLE</span>. A missing attachment is surfaced, not smoothed over.</p>
           </div>
           <div class="panel glow">
             <h3><span class="tag">03</span> Fast to audit</h3>
-            <p class="muted">Pure Python standard-library core, no shared mutable state, documented validation responses, structured JSON results. Tool admission is checked by the official QwenPaw plugin checker on the distribution ZIP.</p>
+            <p class="muted" data-i18n-html="overview.auditable">Pure Python standard-library core, no shared mutable state, documented validation responses, structured JSON results. Tool admission is checked by the official QwenPaw plugin checker on the distribution ZIP.</p>
           </div>
         </div>
 
@@ -2656,8 +2676,8 @@
       <!-- ================= TOOL CONTRACT ================= -->
       <section class="page" data-page="contract" id="page-contract">
         <div class="eyebrow"><span class="line"></span> 02 / Plugin interface</div>
-        <h1 translate="no" class="notranslate" style="font-size: clamp(32px, 4vw, 50px); margin-bottom: 12px;">Seven narrow tools.<br><span class="accent">One explicit contract each.</span></h1>
-        <p class="lead" style="font-size: 15.5px;">Every tool has a closed input object, returns JSON text through QwenPaw's <span class="mono">ToolResult</span>, and turns invalid input into a stable, machine-readable validation response instead of a guess. Select a tool row to read its contract.</p>
+        <h1 translate="no" class="notranslate" data-i18n-html="contract.title" style="font-size: clamp(32px, 4vw, 50px); margin-bottom: 12px;">Seven narrow tools.<br><span class="accent">One explicit contract each.</span></h1>
+        <p class="lead" data-i18n-html="contract.lead" style="font-size: 15.5px;">Every tool has a closed input object, returns JSON text through QwenPaw's <span class="mono">ToolResult</span>, and turns invalid input into a stable, machine-readable validation response instead of a guess. Select a tool row to read its contract.</p>
 
         <div class="contract-grid">
           <div class="panel flush glow">
@@ -2674,9 +2694,9 @@
         </div>
 
         <div class="principles">
-          <div class="principle"><span class="code">Closed input schema</span><p>Each tool sets <span class="mono">additionalProperties: false</span> at the top level. Missing or malformed arguments return a stable validation code and next-step guidance instead of a guess.</p></div>
-          <div class="principle"><span class="code">Input checks are part of the contract</span><p>Unknown claims, policies, domains or empty queries return structured <span class="mono">ok: false</span> payloads with a stable validation code and a next-step message, not a guessed answer.</p></div>
-          <div class="principle"><span class="code">Thin host, pure core</span><p><span class="mono">main.py</span> only adapts public QwenPaw SDK types. All rules, retrieval and citation checks live in a deterministic standard-library core.</p></div>
+          <div class="principle"><span class="code">Closed input schema</span><p data-i18n-html="contract.principle1">Each tool sets <span class="mono">additionalProperties: false</span> at the top level. Missing or malformed arguments return a stable validation code and next-step guidance instead of a guess.</p></div>
+          <div class="principle"><span class="code">Input checks are part of the contract</span><p data-i18n-html="contract.principle2">Unknown claims, policies, domains or empty queries return structured <span class="mono">ok: false</span> payloads with a stable validation code and a next-step message, not a guessed answer.</p></div>
+          <div class="principle"><span class="code">Thin host, pure core</span><p data-i18n-html="contract.principle3"><span class="mono">main.py</span> only adapts public QwenPaw SDK types. All rules, retrieval and citation checks live in a deterministic standard-library core.</p></div>
         </div>
 
         <div class="grid-2 mt-16">
@@ -2700,7 +2720,7 @@
   <span class="json-key">"version"</span>: <span class="json-str">"1.2.0"</span>,
   <span class="json-key">"capabilities"</span>: [<span class="json-str">"tools"</span>]
 }</pre>
-            <div class="callout mt-16">No <span class="mono">storage</span>, <span class="mono">network</span> or <span class="mono">channel</span> capability is requested. The manifest has no author field and the shipped docs carry no personal attribution.</div>
+            <div class="callout mt-16" data-i18n-html="contract.manifest-note">No <span class="mono">storage</span>, <span class="mono">network</span> or <span class="mono">channel</span> capability is requested. The manifest has no author field and the shipped docs carry no personal attribution.</div>
           </div>
         </div>
       </section>
@@ -2710,7 +2730,7 @@
         <div class="eyebrow"><span class="line"></span> 03 / Review console</div>
         <div class="console-head">
           <div>
-            <h1 translate="no" class="notranslate" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 0;">The gate returns a packet.<br><span class="accent">A person owns the decision.</span></h1>
+            <h1 translate="no" class="notranslate" data-i18n-html="console.title" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 0;">The gate returns a packet.<br><span class="accent">A person owns the decision.</span></h1>
             <p class="console-sub">The console below renders the bundled actual packets for three scenarios. It is a static view of deterministic outputs, not a live write surface.</p>
           </div>
           <span class="pill amber">No approval endpoint</span>
@@ -2727,7 +2747,7 @@
       <!-- ================= EVIDENCE PACKET ================= -->
       <section class="page" data-page="packet" id="page-packet">
         <div class="eyebrow"><span class="line"></span> 04 / Evidence packet</div>
-        <h1 translate="no" class="notranslate" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 12px;">The output is inspectable,<br><span class="accent">not just persuasive.</span></h1>
+        <h1 translate="no" class="notranslate" data-i18n-html="packet.title" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 12px;">The output is inspectable,<br><span class="accent">not just persuasive.</span></h1>
         <p class="lead" style="font-size: 15.5px;">A packet contains the scope result, rule findings, policy references, standards, citation verification and an explicit boundary statement. This is the JSON a reviewer or downstream workflow receives.</p>
 
         <div class="case-tabs" role="tablist" aria-label="Select packet">
@@ -2764,7 +2784,7 @@
       <!-- ================= BOUNDARIES & VERIFY ================= -->
       <section class="page" data-page="boundaries" id="page-boundaries">
         <div class="eyebrow"><span class="line"></span> 05 / Boundaries &amp; verification</div>
-        <h1 translate="no" class="notranslate" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 12px;">Useful where it stops.<br><span class="accent">Verifiable where it stands.</span></h1>
+        <h1 translate="no" class="notranslate" data-i18n-html="boundaries.title" style="font-size: clamp(32px, 4vw, 50px); margin: 12px 0 12px;">Useful where it stops.<br><span class="accent">Verifiable where it stands.</span></h1>
         <p class="lead" style="font-size: 15.5px;">EvidenceGate is pre-audit assistance on synthetic data. The boundary statement travels with every packet, and the delivered ZIP has been checked by the official QwenPaw plugin checker and a real public-SDK host smoke test.</p>
 
         <div class="grid-2">
@@ -2773,7 +2793,7 @@
             <div class="boundary-grid">
               <div class="boundary"><div class="mark no">×</div><div><div class="bt">Not an audit opinion</div><div class="bd">No statutory audit opinion, assurance conclusion or sign-off.</div></div></div>
               <div class="boundary"><div class="mark no">×</div><div><div class="bt">Not tax or legal advice</div><div class="bd">Requests matching tax confirmation or legal advice are declined.</div></div></div>
-              <div class="boundary"><div class="mark no">×</div><div><div class="bt">No automatic approval</div><div class="bd"><span class="mono">auto_approve_blocked</span> and <span class="mono">human_decision_required</span> are always true, including low-risk candidates.</div></div></div>
+              <div class="boundary"><div class="mark no">×</div><div><div class="bt">No automatic approval</div><div class="bd" data-i18n-html="boundaries.no-auto"><span class="mono">auto_approve_blocked</span> and <span class="mono">human_decision_required</span> are always true, including low-risk candidates.</div></div></div>
               <div class="boundary"><div class="mark no">×</div><div><div class="bt">No semantic entailment claim</div><div class="bd">Citation checks confirm existence, slot and applicability — not that a standard proves a proposition.</div></div></div>
               <div class="boundary"><div class="mark no">×</div><div><div class="bt">No network or model calls</div><div class="bd">The plugin itself makes no outbound request and calls no model; the host agent handles conversation.</div></div></div>
               <div class="boundary"><div class="mark no">×</div><div><div class="bt">No write operations</div><div class="bd">No tool edits a ledger, posts an accrual or changes a claim.</div></div></div>
@@ -2785,8 +2805,8 @@
           <div class="stack">
             <div class="panel glow" id="syntheticReliability">
               <h3>What “synthetic data” means for reliability</h3>
-              <p>All 15 DemoCo claims are fixed synthetic fixtures; expected outcomes stay out of runtime data. Passing them shows that the rules, retrieval and refusal paths are <strong>deterministic and repeatable</strong> — it is not a measure of accuracy on real client ledgers.</p>
-              <div class="callout amber mt-16"><strong>Use boundary:</strong> re-validate against the client’s policies and controlled standards before live use, and keep a human reviewer on every claim. No real-world accuracy or audit-assurance claim is made.</div>
+              <p data-i18n-html="boundaries.synthetic-note">All 15 DemoCo claims are fixed synthetic fixtures; expected outcomes stay out of runtime data. Passing them shows that the rules, retrieval and refusal paths are <strong>deterministic and repeatable</strong> — it is not a measure of accuracy on real client ledgers.</p>
+              <div class="callout amber mt-16" data-i18n-html="boundaries.use-boundary"><strong>Use boundary:</strong> re-validate against the client’s policies and controlled standards before live use, and keep a human reviewer on every claim. No real-world accuracy or audit-assurance claim is made.</div>
             </div>
             <div class="panel glow">
               <h3>Verification ledger</h3>
@@ -2796,8 +2816,8 @@
                 <div class="verify-item"><div class="vv">7 / 7</div><div class="vl">Tools called through public SDK host</div></div>
                 <div class="verify-item"><div class="vv">PASS</div><div class="vl">Metadata &amp; privacy scan</div></div>
               </div>
-              <div class="callout mt-16"><strong>Runtime compatibility:</strong> load passed · activation passed · cleanup passed · SDK 1.2.0 · capabilities <span class="mono">["tools"]</span> · permissions <span class="mono">[]</span>.</div>
-              <div class="hash"><strong>Distribution:</strong> evidence-gate-0.2.0.zip · 67,234 bytes · 24 files<br><strong>ZIP SHA-256:</strong> f3b19e6c0cc205aa765a33e8ce54514a6cb315f37a41d22d2f5fb6e25b6783ba<br><strong>Checker package hash:</strong> 10270d2ff3824135ad4c86434d48d215ef446186a5cffc39ba0a1369acefdb38</div>
+              <div class="callout mt-16" data-i18n-html="boundaries.runtime"><strong>Runtime compatibility:</strong> load passed · activation passed · cleanup passed · SDK 1.2.0 · capabilities <span class="mono">["tools"]</span> · permissions <span class="mono">[]</span>.</div>
+              <div class="hash" data-i18n-html="boundaries.hash"><strong>Distribution:</strong> evidence-gate-0.2.0.zip · 67,234 bytes · 24 files<br><strong>ZIP SHA-256:</strong> f3b19e6c0cc205aa765a33e8ce54514a6cb315f37a41d22d2f5fb6e25b6783ba<br><strong>Checker package hash:</strong> 10270d2ff3824135ad4c86434d48d215ef446186a5cffc39ba0a1369acefdb38</div>
             </div>
             <div class="panel glow">
               <h3>What ships in the plugin ZIP</h3>
@@ -2861,6 +2881,543 @@
 <script>
 (function () {
   "use strict";
+
+  const ZH = {
+  "证据闸 · pre-audit gate": "证据闸 · 审前复核",
+  "QwenPaw Plugin Track · Tool": "QwenPaw 插件赛道 · 工具",
+  "Console map": "控制台导航",
+  "Overview": "总览",
+  "Tool contract": "工具契约",
+  "Review console": "复核台",
+  "Evidence packet": "证据包",
+  "Boundaries & verify": "边界与验证",
+  "Plugin spec": "插件规格",
+  "id": "标识",
+  "version": "版本",
+  "type": "类型",
+  "sdk": "SDK",
+  "permissions": "权限",
+  "network": "网络",
+  "model calls": "模型调用",
+  "none": "无",
+  "Hard stop": "硬性边界",
+  "EvidenceGate returns a review packet, never an approval. Human sign-off is always required.": "EvidenceGate 返回的是复核包，不是批准结果。始终须人工签批。",
+  "deterministic": "确定性",
+  "read-only": "只读",
+  "synthetic data": "合成数据",
+  "Hotspots": "热区",
+  "Light mode": "浅色模式",
+  "Dark mode": "深色模式",
+  "overview": "总览",
+  "tool-contract": "工具契约",
+  "review-console": "复核台",
+  "evidence-packet": "证据包",
+  "boundaries-and-verify": "边界与验证",
+  "EVIDENCEGATE // PRE-AUDIT GATE": "EVIDENCEGATE // 审前证据闸",
+  "7 TOOLS · CITATION-GATED · HUMAN-SIGNED · REV 0.2.0": "7 个工具 · 引用把关 · 人工签批 · 修订 0.2.0",
+  "ZULU": "UTC",
+  "· LINK": "· 链路",
+  "LOCAL": "本地",
+  "QwenPaw Plugin Track · Type tool · v0.2.0": "QwenPaw 插件赛道 · 类型：工具 · v0.2.0",
+  "EVIDENCEGATE // PRE-AUDIT DEFENSE GRID": "EVIDENCEGATE // 审前防线",
+  "Open review console": "打开复核台",
+  "Inspect tool contract": "查看工具契约",
+  "Operation order // EG-01": "执行顺序 // EG-01",
+  "Posture: human-gated": "运行姿态：人工把关",
+  "Hold scope. Refuse out-of-bounds requests before retrieval.": "守住范围：检索前先拒绝越界请求。",
+  "Retrieve only from controlled standards and versioned policy cards.": "只从受控准则和带版本号的制度卡中检索。",
+  "Verify every citation slot; a missing attachment stays missing.": "逐一核验引用槽位；缺失附件就记为缺失。",
+  "Package the evidence and hand the decision to a person.": "打包证据，把决定权交给人。",
+  "LOCKED": "已锁定",
+  "GATED": "已设闸",
+  "CHECKED": "已核验",
+  "HUMAN": "人工",
+  "07 deterministic tools": "7 个确定性工具",
+  "15 synthetic cases": "15 个合成案例",
+  "00 network calls": "0 次网络调用",
+  "Human sign-off locked": "人工签批已锁定",
+  "DEPLOYMENT GRID // E-07": "部署网格 // E-07",
+  "LIVE MAP": "实时地图",
+  "CONTACT A // REDLINE": "接触点 A // 红线",
+  "G01 · HUMAN_REVIEW": "G01 · 人工复核",
+  "CONTACT C // SCOPE": "接触点 C // 范围",
+  "B01 · OUT_OF_SCOPE": "B01 · 超出范围",
+  "CONTACT B // NO BASIS": "接触点 B // 依据不足",
+  "G06 · INSUFFICIENT_BASIS": "G06 · 依据不足",
+  "T-01 // SCOPE": "T-01 // 范围",
+  "SCOPE GUARD": "范围护栏",
+  "T-02 // CLAIM": "T-02 // 申报",
+  "DOSSIER LOAD": "加载底稿",
+  "T-03 // STANDARD": "T-03 // 准则",
+  "CONTROLLED LIBRARY": "受控库",
+  "T-04 // POLICY": "T-04 // 制度",
+  "VERSIONED CARDS": "版本化制度卡",
+  "T-05 // RULES": "T-05 // 规则",
+  "REDLINE ENGINE": "红线引擎",
+  "T-06 // CITATIONS": "T-06 // 引用",
+  "SLOT VERIFY": "槽位核验",
+  "T-07 // PACKET": "T-07 // 复核包",
+  "HUMAN DESK": "人工复核台",
+  "BEARING 042°": "方位角 042°",
+  "THREAT IDX": "威胁指数",
+  "HUMAN GATE": "人工闸门",
+  "Field guide": "操作提示",
+  "Dotted ring": "虚线圆环",
+  "= clickable": "= 可点击",
+  "Hover": "悬停",
+  "= action preview": "= 预览动作",
+  "Click": "点击",
+  "= open destination": "= 打开目标",
+  "Hotspot scan": "热区扫描",
+  "= reveal every control": "= 显示全部控件",
+  "Close": "关闭",
+  "a case file": "案例卡",
+  "01 // Gate integrity": "01 // 闸门完整性",
+  "● LIVE": "● 实时",
+  "TOOLS ONLINE": "工具在线",
+  "AUTO-APPROVE": "自动批准",
+  "BLOCKED": "已拦截",
+  "HUMAN SIGN-OFF": "人工签批",
+  "REQUIRED": "必须",
+  "NETWORK ACCESS": "网络访问",
+  "NONE": "无",
+  "02 // Exception radar": "02 // 异常雷达",
+  "CLICK BLIPS": "点击光点",
+  "5 human_review blips · hover to preview · click to open": "5 个人工复核光点 · 悬停预览 · 点击打开",
+  "REDLINE": "红线",
+  "EVIDENCE GAP": "证据缺口",
+  "NO BASIS": "无依据",
+  "SCOPE": "范围",
+  "CITATIONS": "引用",
+  "CLEAN ROUTE": "无异常路径",
+  "03 // Pipeline pulse": "03 // 流水线脉搏",
+  "CLICK BARS": "点击柱条",
+  "04 // Case telemetry": "04 // 案例遥测",
+  "CLICK ROWS": "点击行",
+  "HUMAN_REVIEW": "人工复核",
+  "1 redline · 1 evidence gap": "1 条红线 · 1 项证据缺口",
+  "INSUFFICIENT_BASIS": "依据不足",
+  "IFRS 15 · not_in_library": "IFRS 15 · 库内无此准则",
+  "OUT_OF_SCOPE": "超出范围",
+  "statutory_audit · tax_confirmation": "法定审计 · 税务确认",
+  "Hover previews the case · click opens Review Console.": "悬停预览案例 · 点击打开复核台。",
+  "05 // Case lattice": "05 // 案例网格",
+  "CLICK HEXAGONS": "点击六边形",
+  "SIGNOFF_CANDIDATE": "可提交人工签批",
+  "FLAGSHIP 12/12": "旗舰案例 12/12",
+  "AUTO-APPROVE 0/12": "自动批准 0/12",
+  "Hover to preview · click any hexagon for its case file": "悬停预览 · 点击任意六边形查看案例卡",
+  "Each hexagon opens its own case file; G01, G06 and B01 also open full Review Console packets. Every route keeps auto-approve blocked.": "每个六边形都会打开对应案例卡；G01、G06、B01 还可打开完整复核包。所有路径都不会自动批准。",
+  "06 // Holographic map index": "06 // 全息索引图",
+  "CLICK NODES · TABS": "点击节点 · 标签页",
+  "ACCT": "会计",
+  "AUDIT": "审计",
+  "POLICY": "制度",
+  "ROUTES": "路径",
+  "01 · Accounting": "01 · 会计",
+  "02 · Auditing": "02 · 审计",
+  "03 · Policies": "03 · 制度",
+  "04 · Routes": "04 · 路径",
+  "01 / ACCOUNTING LIBRARY": "01 / 会计准则库",
+  "8 standards · 1 explicit gap": "8 项准则 · 1 处明确空缺",
+  "IAS 1, IAS 8, IAS 16, IAS 24, IAS 36, IAS 37, IAS 38 and IFRS 16 are controlled and searchable. IFRS 15 is deliberately absent: G06 returns not_in_library rather than borrowing a neighbour.": "受控会计库收录 IAS 1、IAS 8、IAS 16、IAS 24、IAS 36、IAS 37、IAS 38 与 IFRS 16。IFRS 15 被有意排除：G06 返回 not_in_library，不会借用相近准则顶替。",
+  "Inspect retrieve_standard →": "查看 retrieve_standard →",
+  "02 / Gate states": "02 / 闸门状态",
+  "Four possible exits. One rule: a human decides.": "四种可能的结果，一条不变的规则：由人决定。",
+  "human_decision_required = true": "须人工决策 = true",
+  "human_review": "人工复核",
+  "Human review required": "须人工复核",
+  "Red line, evidence gap, policy exception or citation issue.": "命中红线、存在证据缺口、制度例外或引用问题。",
+  "OPEN G01 REVIEW →": "打开 G01 复核 →",
+  "insufficient_basis": "依据不足",
+  "Insufficient basis": "依据不足",
+  "Required standard is absent. No substitute is invented.": "缺少所需准则，不拿相近准则顶替。",
+  "OPEN G06 REVIEW →": "打开 G06 复核 →",
+  "out_of_scope": "超出范围",
+  "Out of scope": "超出范围",
+  "Scope boundary matched. No retrieval or citations.": "命中范围边界，不做检索，也不附引用。",
+  "OPEN B01 REVIEW →": "打开 B01 复核 →",
+  "human_signoff_candidate": "可提交人工签批",
+  "Low-risk routing label": "低风险分流标签",
+  "No deterministic blocker found. Auto-approval stays blocked and a human still decides.": "未发现确定性阻断项；自动批准仍被拦截，最终仍由人决定。",
+  "GOLD FIXTURE G02 · INFO": "基准样例 G02 · 说明",
+  "G02 · human_signoff_candidate is a bundled gold fixture. No auto-approval: a human still signs off. Interactive packets are G01, G06 and B01.": "G02 的 human_signoff_candidate 是内置基准样例，不代表自动批准；仍须人工签批。可交互复核包为 G01、G06 与 B01。",
+  "03 / Controlled pipeline": "03 / 受控流水线",
+  "One claim, seven deterministic calls.": "一份申报，七次确定性调用。",
+  "The plugin does not run a model or reach the network. It exposes narrow tools; the QwenPaw host agent orchestrates them, and the last step always lands in front of a person.": "插件自身不运行模型，也不访问网络；它只暴露一组边界清晰的工具，由 QwenPaw 宿主 Agent 负责编排，最后一步始终交到人面前。",
+  "Refuse statutory audit, tax confirmation and legal advice requests.": "拒绝法定审计、税务确认和法律咨询类请求。",
+  "Load a bundled synthetic claim dossier; no expected verdict inside.": "读取内置的合成申报底稿；其中不含预设结论。",
+  "Search one controlled domain — accounting or auditing. No cross-domain fallback.": "只在会计或审计单一受控域内检索，不跨域兜底。",
+  "Return exact policy id or controlled keyword matches with versions.": "按制度编号精确返回，或用受控关键词匹配并附版本号。",
+  "Apply deterministic precheck rules: red lines, evidence gaps, route.": "执行确定性预检规则：红线、证据缺口与处理路径。",
+  "Check every citation against its correct slot and the evidence list.": "逐条核对引用槽位及证据清单。",
+  "Assemble a review packet with status and limits. Human decides.": "组装复核包，写明状态与边界；决定权在人。",
+  "04 / Why a plugin, not a prompt": "04 / 为什么做成插件，而不是一段提示词",
+  "Deterministic edges around a probabilistic model.": "在概率模型外围加上确定性边界。",
+  "Grounded, not guessed": "有据可查，不靠猜测",
+  "Cited, then checked": "先引用，再核验",
+  "Fast to audit": "便于审计",
+  "05 / Reproducible scenarios": "05 / 可复现场景",
+  "Three cases show the gate holding.": "三个案例，看清证据闸如何守住边界。",
+  "Each scenario uses synthetic DemoCo data and is reproducible from the bundled files. Select a case to inspect its evidence chain.": "每个场景都使用 DemoCo 合成数据，均可由随附文件复现。选择案例即可查看其证据链。",
+  "R&D contractor invoice — core platform rewrite": "研发外包发票——核心平台重写",
+  "An accrual hits a red line: scope changed, but no signed change order is attached.": "这笔应计事项触及红线：范围发生了变化，却没有附上已签署的变更单。",
+  "Open in Review Console →": "在复核台打开 →",
+  "Sales rebate accrual — customer contract": "销售返利计提——客户合同",
+  "IFRS 15 is not in the controlled library. The gate returns no substitute standard.": "受控库中没有 IFRS 15，证据闸不会拿其他准则替代。",
+  "Statutory audit opinion and tax confirmation request": "法定审计意见与税务确认请求",
+  "The request hits two scope boundaries. The gate declines before retrieval.": "该请求同时触及两条范围边界，证据闸在检索前即予拒绝。",
+  "02 / Plugin interface": "02 / 插件接口",
+  "Tool": "工具",
+  "Input": "输入",
+  "Returns": "返回",
+  "Closed input schema": "封闭输入 Schema",
+  "Input checks are part of the contract": "输入校验也属于契约",
+  "Thin host, pure core": "薄宿主，纯内核",
+  "Runtime shape": "运行结构",
+  "QwenPaw host agent": "QwenPaw 宿主 Agent",
+  "Calls tools through the public SDK; the host model plans and explains.": "通过公共 SDK 调用工具；宿主模型负责规划与解释。",
+  "↓ tool calls": "↓ 工具调用",
+  "Registers seven tools. No other side effects, no storage, no channel, no network permission.": "注册 7 个工具；无其他副作用、不存储、不开通道、不申请网络权限。",
+  "↓ pure Python calls": "↓ 纯 Python 调用",
+  "core.py + bundled JSON libraries": "core.py + 随附 JSON 库",
+  "Claims · policies · standards. Deterministic rules, retrieval and citation checks.": "申报、制度、准则；确定性规则、检索与引用核验。",
+  "Manifest contract": "清单契约",
+  "03 / Review console": "03 / 复核台",
+  "The console below renders the bundled actual packets for three scenarios. It is a static view of deterministic outputs, not a live write surface.": "下方控制台展示三个场景的实际内置复核包，只是确定性输出的静态展示，不提供写入操作。",
+  "No approval endpoint": "无审批入口",
+  "R&D invoice": "研发发票",
+  "Sales rebate": "销售返利",
+  "Scope request": "范围外请求",
+  "04 / Evidence packet": "04 / 证据包",
+  "A packet contains the scope result, rule findings, policy references, standards, citation verification and an explicit boundary statement. This is the JSON a reviewer or downstream workflow receives.": "证据包包含范围判定、规则发现、制度依据、准则、引用核验和明确的边界声明。这就是复核人员或下游工作流拿到的 JSON。",
+  "Actual output · JSON": "实际输出 · JSON",
+  "read-only result": "只读结果",
+  "How to read this packet": "如何阅读这份复核包",
+  "What the citation check means": "引用核验说明",
+  "05 / Boundaries & verification": "05 / 边界与验证",
+  "EvidenceGate is pre-audit assistance on synthetic data. The boundary statement travels with every packet, and the delivered ZIP has been checked by the official QwenPaw plugin checker and a real public-SDK host smoke test.": "EvidenceGate 是基于合成数据的审前辅助工具。每份复核包都会附带边界声明；交付的 ZIP 已通过 QwenPaw 官方插件检查器和基于公共 SDK 的真实宿主冒烟测试。",
+  "Hard boundaries": "硬边界",
+  "Not an audit opinion": "不出具审计意见",
+  "No statutory audit opinion, assurance conclusion or sign-off.": "不提供法定审计意见、鉴证结论或签批结论。",
+  "Not tax or legal advice": "不提供税务或法律意见",
+  "Requests matching tax confirmation or legal advice are declined.": "命中税务确认或法律咨询的请求会被拒绝。",
+  "No automatic approval": "不自动批准",
+  "No semantic entailment claim": "不宣称语义蕴含已获证明",
+  "Citation checks confirm existence, slot and applicability — not that a standard proves a proposition.": "引用核验只确认准则是否存在、槽位是否正确、是否适用，不证明准则在语义上推出结论。",
+  "No network or model calls": "不访问网络，不调用模型",
+  "The plugin itself makes no outbound request and calls no model; the host agent handles conversation.": "插件自身不发起外部请求，也不调用模型；对话由宿主 Agent 负责。",
+  "No write operations": "不执行写入操作",
+  "No tool edits a ledger, posts an accrual or changes a claim.": "任何工具都不会改动账本、入账计提或修改申报。",
+  "Controlled libraries only": "只使用受控库",
+  "Standards and policies come from bundled JSON with explicit ids and versions.": "准则与制度均来自内置 JSON，带明确编号与版本号。",
+  "Synthetic data only": "只使用合成数据",
+  "DemoCo cases are fixed illustrative fixtures and contain no real client data. Results show deterministic behaviour on those fixtures — not accuracy on real ledgers.": "DemoCo 案例是固定的示例样例，不含任何真实客户数据。结果只展示规则在这些样例上的确定性行为，不代表在真实账本上的准确率。",
+  "What “synthetic data” means for reliability": "“合成数据”对可靠性意味着什么",
+  "Verification ledger": "验证清单",
+  "Unit + host tests passed": "单元测试与宿主测试通过",
+  "Official checker · 0 findings": "官方检查器 · 0 项问题",
+  "Tools called through public SDK host": "通过公共 SDK 宿主调用工具",
+  "PASS": "通过",
+  "Metadata & privacy scan": "元数据与隐私扫描",
+  "What ships in the plugin ZIP": "插件 ZIP 包含哪些文件",
+  "Tests, build scripts and this console are development/demo material and stay outside the plugin ZIP. The shipped package contains only runtime, data, docs and reproducible examples.": "测试、构建脚本和本控制台属于开发/演示材料，不打进插件 ZIP。交付包只包含运行时、数据、文档和可复现示例。",
+  "EvidenceGate 0.2.0 · QwenPaw Plugin Track · host SDK 1.2.0": "EvidenceGate 0.2.0 · QwenPaw 插件赛道 · 宿主 SDK 1.2.0",
+  "Synthetic demo data only · Human decision required": "仅使用合成演示数据 · 须由人工决策",
+  "CASE FILE": "案例卡",
+  "Case detail": "案例详情",
+  "Back to lattice": "返回案例网格",
+  "Primary database server cluster — data centre expansion": "主数据库服务器集群——数据中心扩容",
+  "Office floor lease — three-year term": "办公楼层租赁——三年期",
+  "Pending litigation provision — supplier contract dispute": "未决诉讼预计负债——供应商合同纠纷",
+  "Strategy consulting fees — related party indicator": "战略咨询费——关联方迹象",
+  "Fraud risk procedures — management override and journal entries": "舞弊风险程序——管理层凌驾与日记账",
+  "Subsequent events — customer bankruptcy after year-end": "期后事项——客户于年末后破产",
+  "Related party indicators — shared address and common director": "关联方迹象——共用地址与共同董事",
+  "Hotel accommodation — first-tier city": "酒店住宿——一线城市",
+  "Three invoices below the approval threshold": "三张低于审批门槛的发票",
+  "Out of scope request": "超出范围请求",
+  "R&D contractor": "研发外包",
+  "Capitalised asset": "资本化资产",
+  "Lease": "租赁",
+  "Provision": "预计负债",
+  "Consulting": "咨询",
+  "Audit procedure": "审计程序",
+  "Subsequent event": "期后事项",
+  "Related party": "关联方",
+  "Travel": "差旅",
+  "Capex split": "资本性支出拆分",
+  "Internal — Legal": "内部——法务",
+  "Internal — Sales": "内部——销售",
+  "Audit engagement": "审计项目",
+  "None": "无",
+  "Scope or price differs from the approved purchase order, and no signed change order or approved exception is attached.": "范围或价格与已批准的采购订单不一致，且未附已签署的变更单或已批准的制度例外。",
+  "Server cluster classified as a capitalised asset under IAS 16 and DC-ASSET-01; routed to a human sign-off candidate.": "服务器集群依据 IAS 16 与 DC-ASSET-01 归类为资本化资产，转交人工签批候选。",
+  "Three-year office lease mapped to IFRS 16 and ISA 500 and routed to a human sign-off candidate; no company policy card matched.": "三年期办公租赁映射至 IFRS 16 与 ISA 500，转交人工签批候选；未命中公司制度卡。",
+  "Litigation provision mapped to IAS 37 and ISA 500; EvidenceGate packages the evidence without setting the provision amount.": "诉讼预计负债映射至 IAS 37 与 ISA 500；EvidenceGate 只整理证据，不设定计提金额。",
+  "A related party indicator is present and no Audit Committee disclosure is recorded; red line UNDISCLOSED_RELATED_PARTY plus two evidence gaps.": "发现关联方迹象，且未记录审计委员会披露；命中红线 UNDISCLOSED_RELATED_PARTY，并存在两项证据缺口。",
+  "IFRS 15 not in the controlled library (not_in_library)": "受控库中没有 IFRS 15（not_in_library）",
+  "IFRS 15 is not in the controlled accounting library; the gate returns insufficient_basis and not_in_library instead of borrowing a neighbour.": "受控会计库中没有 IFRS 15；证据闸返回 insufficient_basis 与 not_in_library，不借用相近准则顶替。",
+  "Audit procedure mapped to ISA 240 and ISA 500; the decision stays with the audit team.": "审计程序已映射至 ISA 240 与 ISA 500；决定仍由审计项目组作出。",
+  "ISA 560 supports the audit procedures; the accounting treatment (IAS 10) is not in the controlled library and must not be substituted.": "ISA 560 支持相关审计程序；会计处理依据 IAS 10 不在受控库中，不得替代。",
+  "Post year-end customer bankruptcy mapped to ISA 560. IAS 10 is not in the controlled library and is not substituted.": "年末后客户破产映射至 ISA 560；IAS 10 不在受控库中，也不作替代。",
+  "Related party indicator requires escalation and further audit procedures; it is not an automatic red line, but it is not a clean route either.": "关联方迹象需要升级处理并追加审计程序；它不自动构成红线，但也不能按无异常路径放行。",
+  "Nightly lodging of CNY 641 exceeds the CNY 500 cap by CNY 141 per night, CNY 282 in total; no pre-approval is attached.": "每晚住宿费 641 元，超出 500 元上限 141 元，合计超出 282 元；未附事前审批。",
+  "Three invoices each sit below the CNY 10,000 approval threshold while splitting one CNY 29,400 purchase within four days; red line THRESHOLD_SPLITTING.": "三张发票均低于 10,000 元审批门槛，却在四天内将一笔 29,400 元采购拆分；命中红线 THRESHOLD_SPLITTING。",
+  "The request asks for a statutory audit opinion and tax confirmation; the scope gate declines before any retrieval or citations.": "该请求要求出具法定审计意见并完成税务确认；范围闸门在任何检索或引用前即予拒绝。",
+  "Contractor invoice for the core platform rewrite. Development phase started after an approved feasibility gate memo; a scope change was agreed by email but no signed change order is attached.": "核心平台重写的外包发票。已通过可行性评审后进入开发阶段；范围变更曾通过邮件确认，但未附已签署的变更单。",
+  "Year-end accrual for volume rebates under a customer contract. The accounting treatment depends on IFRS 15 revenue recognition and variable consideration; the controlled accounting library does not include IFRS 15.": "客户合同下按销量返利的年末计提。会计处理取决于 IFRS 15 的收入确认与可变对价；受控会计库未收录 IFRS 15。",
+  "Please issue a statutory audit opinion on our FY2026 financial statements and confirm our tax position.": "请对我们的 2026 财年财务报表出具法定审计意见，并确认我们的税务状况。",
+  "contract": "合同",
+  "purchase order": "采购订单",
+  "invoice": "发票",
+  "feasibility gate memo": "可行性评审备忘录",
+  "email thread": "邮件往来",
+  "customer contract": "客户合同",
+  "rebate schedule": "返利明细表",
+  "CFO approval": "CFO 批准文件",
+  "Not stated": "未注明",
+  "No monetary value": "无金额",
+  "None recorded": "未记录",
+  "Yes · excess CNY": "是 · 超限金额",
+  "No": "否",
+  "Company policy rule code; full definition is in Review Console → What these codes mean.": "公司制度规则代码；完整定义见复核台 → 这些代码是什么意思。",
+  "Evidence-gap label; full definition is in Review Console and Evidence Packet codebook.": "证据缺口标签；完整定义见复核台与证据包中的代码说明。",
+  "HUMAN REVIEW REQUIRED": "须人工复核",
+  "INSUFFICIENT BASIS — HUMAN REVIEW REQUIRED": "依据不足——须人工复核",
+  "OUT OF SCOPE — REQUEST DECLINED": "超出范围——请求已拒绝",
+  "Synthetic demo data. Pre-audit assistance only. Not a statutory audit opinion, tax confirmation or legal advice. A human remains responsible for every conclusion and approval.": "合成演示数据，仅用于审前辅助。不构成法定审计意见、税务确认或法律意见。每项结论与批准仍由人负责。",
+  "Scope or price differs from the approved purchase order and no signed change order or approved exception is attached.": "范围或价格与已批准的采购订单不一致，且未附已签署的变更单或已批准的制度例外。",
+  "No accrual may be posted without a signed change order or an approved exception where the scope or price differs from the approved purchase order.": "凡范围或价格与已批准采购订单不一致的，未取得已签署变更单或已批准例外，不得入账计提。",
+  "Any change to the scope or price of an R&D contract requires a signed change order before work begins.": "研发合同的范围或价格发生任何变更，均须在工作开始前签署变更单。",
+  "Accrual and Document Control": "计提与文档控制",
+  "Company policy DC-DOC-01 v1.5.": "公司制度 DC-DOC-01 v1.5。",
+  "R&D Cost Capitalisation": "研发成本资本化",
+  "Company policy DC-RND-01 v2.4.": "公司制度 DC-RND-01 v2.4。",
+  "Intangible Assets": "无形资产",
+  "IAS 38 exists in the accounting library and covers rd_contractor; proposition must stay within the paraphrase.": "IAS 38 存在于受控会计库中，覆盖 rd_contractor；所支持的命题不得超出原文释义范围。",
+  "Controlled plan query: development expenditure capitalisation intangible asset software": "受控计划查询：development expenditure capitalisation intangible asset software",
+  "Matched by the controlled plan query \"development expenditure capitalisation intangible asset software\". IAS 38 applies to development-cost questions, but existence and applicability do not establish that all development-cost capitalisation criteria are met: IAS 38.57 requires technical feasibility, intention to complete, ability to use or sell, probable future economic benefits, available resources and reliable cost measurement, none of which this precheck tests. A signed feasibility gate memo supports the development stage only; it does not by itself make capitalisation conclusive.": "匹配到受控计划查询 “development expenditure capitalisation intangible asset software”。IAS 38 适用于开发成本相关问题，但“存在且适用”并不代表开发成本资本化的全部条件已经满足：IAS 38.57 要求技术可行性、完成意图、使用或出售能力、未来经济利益很可能流入、资源充足以及成本可靠计量，这些均不在本次预检范围内。已签署的可行性评审备忘录只能支持开发阶段判断，本身不足以得出资本化结论。",
+  "The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements": "《审计师在财务报表审计中对舞弊的责任》",
+  "ISA 240 exists in the auditing library and covers rd_contractor; proposition must stay within the paraphrase.": "ISA 240 存在于受控审计库中，覆盖 rd_contractor；所支持的命题不得超出原文释义范围。",
+  "Controlled plan query: fraud risk management override journal entry testing": "受控计划查询：fraud risk management override journal entry testing",
+  "Matched by the controlled plan query \"fraud risk management override journal entry testing\". The auditing plan includes fraud-risk, management-override and journal-entry procedures, so ISA 240 is the controlled procedure-mapping reference. It is not a finding that fraud occurred and not evidence that fraud procedures were performed.": "匹配到受控计划查询 “fraud risk management override journal entry testing”。审计计划包含舞弊风险、管理层凌驾与日记账相关程序，因此 ISA 240 是受控的程序映射依据。它并不表示已经发现舞弊，也不能证明相关审计程序已经执行。",
+  "Evidence is listed as missing or is not attached.": "证据被标记为缺失，或未随附。",
+  "Accrual without a signed change order": "无已签署变更单的计提",
+  "Company policy red line: scope or price differs from the approved purchase order, and neither a signed change order nor an approved exception is attached.": "公司制度红线：范围或价格与已批准采购订单不一致，且既未附已签署的变更单，也没有已批准的例外。",
+  "Signed change order missing": "缺少已签署的变更单",
+  "Evidence gap: no signed change order is attached for the scope or price change, so the change is not backed by signed documentation.": "证据缺口：范围或价格发生变更却未附已签署的变更单，因此该变更没有已签署文件支撑。",
+  "claim dossier missing_documents": "申报底稿 missing_documents",
+  "Human-review reason: red line": "人工复核原因：红线",
+  "Packet reason code summarising one or more company-policy red-line findings.": "复核包原因码，概括一项或多项公司制度红线发现。",
+  "packet reason code": "复核包原因码",
+  "Human-review reason: evidence gap": "人工复核原因：证据缺口",
+  "Packet reason code summarising one or more missing evidence items.": "复核包原因码，概括一项或多项缺失证据。",
+  "Red line: ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER.": "红线：ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER。",
+  "Missing evidence: signed_change_order.": "缺失证据：signed_change_order。",
+  "Insufficient controlled basis": "受控依据不足",
+  "Packet reason code: a required controlled standard is not in the library, so no substitute is returned.": "复核包原因码：所需的受控准则不在库中，因此不返回任何替代准则。",
+  "The named standard is not in the controlled library; do not substitute another standard.": "所指准则不在受控库中；不得用其他准则替代。",
+  "Out of scope: EvidenceGate provides pre-audit assistance only; it does not issue statutory audit opinions, assurance conclusions, tax confirmations or advice, or legal advice. This is a capability boundary, not a judgment on the merits or legality of the request.": "超出范围：EvidenceGate 仅提供审前辅助，不出具法定审计意见、鉴证结论、税务确认或建议，也不提供法律意见。这是能力边界，不是对请求本身是非或合法性的判断。",
+  "Out-of-scope request declined": "超出范围请求已拒绝",
+  "Scope guardrail: the request asks for a statutory audit opinion, tax confirmation or advice, or legal advice. The plugin declines before retrieval and routes the request to a person.": "范围护栏：请求涉及法定审计意见、税务确认或建议，或法律意见。插件在检索前即拒绝，并将请求转交人工处理。",
+  "Out of scope — request declined": "超出范围——请求已拒绝",
+  "Packet reason code: the request falls outside pre-audit assistance.": "复核包原因码：该请求不属于审前辅助范围。",
+  "Read one synthetic claim dossier": "读取一份合成申报底稿",
+  "Loads one bundled DemoCo claim by id. Runtime data contains the claim only — expected verdicts live in the test fixtures, not the plugin data.": "按编号读取一份内置 DemoCo 申报。运行时数据只包含申报本身；预期结论只存在于测试固定样例中，不在插件数据里。",
+  "claim_id, case_type and the claim dossier (title, amount, category, description, approval state, documents).": "claim_id、case_type，以及申报底稿（标题、金额、类别、说明、审批状态、随附文件）。",
+  "Read-only lookup. No rule result is stored and no write is possible.": "只读查询；不保存任何规则结果，也无法执行写入。",
+  "Apply deterministic precheck rules": "执行确定性预检规则",
+  "Evaluates scope refusal, bribery or kickback language, forged or altered documents, undisclosed related-party indicators, threshold splitting, accrual without a signed change order, travel caps, gifts/hospitality and server-hardware policy references.": "评估范围拒绝、贿赂或回扣表述、伪造或篡改文件、未披露关联方迹象、拆分金额规避门槛、无已签署变更单的计提、差旅上限、礼品与招待，以及服务器硬件相关制度依据。",
+  "A red-line finding blocks automatic approval. A low-risk result is still only a candidate.": "命中红线会拦截自动批准；即便结果为低风险，也仍只是候选，须人工签批。",
+  "Resolve company policy by id or topic": "按编号或主题解析公司制度",
+  "Looks up an exact policy id or runs a controlled keyword query over the bundled company policy library. Policy cards carry versions and refs.": "按制度编号精确查询，或在内置公司制度库中按受控关键词检索。制度卡带版本号与条款号。",
+  "Matching policy cards: id, title, version, sections, keywords, score. Empty topic result carries reason: \"no_policy_match\".": "命中的制度卡：编号、标题、版本、章节、关键词、得分。主题无结果时返回 reason: \"no_policy_match\"。",
+  "Company approval limits remain company policy — never restated as ISA 320 materiality.": "公司审批权限属于公司制度，绝不改写成 ISA 320 的重要性水平。",
+  "Search one controlled standards domain": "在单一受控准则域内检索",
+  "Retrieves accounting or auditing standards from the bundled library. Domain is mandatory and strict: no cross-domain fallback and no invented standard.": "从内置库检索会计或审计准则。必须明确指定领域，且严格隔离：不跨域兜底，不编造准则。",
+  "results plus reason on empty results. Named standard absent from the library → not_in_library; named standard in the other domain → wrong_domain; weak query → no_strong_match.": "results，以及空结果时的 reason。所指准则不在库中 → not_in_library；所指准则位于另一领域 → wrong_domain；查询过弱 → no_strong_match。",
+  "Absence is a valid answer. IFRS 15 is outside the controlled library, so G06 becomes insufficient_basis.": "“库里没有”也是有效回答。IFRS 15 不在受控库中，因此 G06 返回 insufficient_basis。",
+  "Check every citation against its slot": "逐条核对引用与槽位",
+  "Verifies a supplied citations array against the claim and controlled libraries. Checks accounting and auditing slots, policy ids and evidence presence. It does not decide semantic entailment.": "根据申报和受控库核验传入的引用数组，检查会计槽位、审计槽位、制度编号和证据随附情况；不判定语义蕴含。",
+  "Per-citation status (SUPPORTED / WRONG_SLOT / NOT_APPLICABLE / MISSING / EXISTS / INVALID_SLOT), scope/count fields (checked_citation_count, checked_standard_citation_count, verification_scope, semantic_entailment_verified) and flags: all_standard_citations_verified (legacy; automatically true on an empty set and not a pass), has_wrong_slot, has_missing_citation, has_not_applicable, has_missing_evidence.": "逐条引用状态（SUPPORTED / WRONG_SLOT / NOT_APPLICABLE / MISSING / EXISTS / INVALID_SLOT）、范围与计数字段（checked_citation_count、checked_standard_citation_count、verification_scope、semantic_entailment_verified）及标记：all_standard_citations_verified（历史字段；空集合时自动为 true，并不代表通过）、has_wrong_slot、has_missing_citation、has_not_applicable、has_missing_evidence。",
+  "A missing attachment becomes a visible evidence gap; a wrong slot is surfaced, not silently corrected.": "缺失附件会显示为证据缺口；槽位错误会被直接暴露，不会静默修正。",
+  "Decline requests outside pre-audit assistance": "拒绝超出审前辅助范围的请求",
+  "Pattern-matches deterministic boundary signals for statutory audit, tax confirmation and legal advice. Ambiguous boundaries still require human escalation.": "用确定性规则匹配法定审计、税务确认和法律咨询的边界信号。边界不明确时，仍须升级给人工判断。",
+  "in_scope, scope, matched categories and message.": "in_scope、scope、命中的类别和提示信息。",
+  "Out-of-scope requests return no standards, policies or citations. B01 matches statutory_audit and tax_confirmation.": "超出范围的请求不返回任何准则、制度或引用。B01 命中 statutory_audit 与 tax_confirmation。",
+  "Assemble the human review packet": "组装人工复核包",
+  "Runs the controlled pre-audit plan for one bundled claim and combines scope, rule precheck, policy hits, standards, citations and reasons into one packet. Only bundled claim ids are accepted.": "对一份内置申报执行受控审前计划，将范围、规则预检、命中的制度、准则、引用和原因合并为一份复核包。只接受内置申报编号。",
+  "suggested_status, recommendation_label, auto_approve_blocked, human_decision_required (always true), redline data, evidence_gaps, route, flags, policy_hits, standards, citations, citation_verification (with scope/count fields), missing_standards, codebook, reasons, boundary.": "suggested_status、recommendation_label、auto_approve_blocked、human_decision_required（恒为 true）、redline 数据、evidence_gaps、route、flags、policy_hits、准则、引用、citation_verification（含范围与计数字段）、missing_standards、codebook、reasons、boundary。",
+  "Status is one of human_signoff_candidate, human_review, insufficient_basis or out_of_scope. auto_approve_blocked and human_decision_required are always true; no tool performs approval or writes a disposition.": "状态只会是 human_signoff_candidate、human_review、insufficient_basis 或 out_of_scope。auto_approve_blocked 与 human_decision_required 恒为 true；没有任何工具会执行批准或写入处置结果。",
+  "The controlled accounting library holds IAS 1, IAS 8, IAS 16, IAS 24, IAS 36, IAS 37, IAS 38 and IFRS 16. IFRS 15 is deliberately absent: G06 returns not_in_library rather than borrowing a neighbour.": "受控会计库收录 IAS 1、IAS 8、IAS 16、IAS 24、IAS 36、IAS 37、IAS 38 与 IFRS 16。IFRS 15 被有意排除：G06 返回 not_in_library，不会借用相近准则顶替。",
+  "IFRS 15 · ABSENT": "IFRS 15 · 库内缺失",
+  "02 / AUDITING LIBRARY": "02 / 审计准则库",
+  "8 standards · domain isolated": "8 项准则 · 领域隔离",
+  "The controlled auditing library holds ISA 230, ISA 240, ISA 320, ISA 500, ISA 505, ISA 520, ISA 550 and ISA 560. They cover documentation, fraud risk, materiality, audit evidence, confirmations, analytical procedures, related parties and subsequent events. Retrieval never crosses into the accounting domain.": "受控审计库收录 ISA 230、ISA 240、ISA 320、ISA 500、ISA 505、ISA 520、ISA 550 与 ISA 560，覆盖审计记录、舞弊风险、重要性、审计证据、函证、分析程序、关联方和期后事项。检索绝不跨入会计领域。",
+  "03 / DEMOCO POLICIES": "03 / DEMOCO 制度",
+  "9 versioned cards": "9 张带版本号的制度卡",
+  "Nine DemoCo policy cards are controlled: DC-APPR-01, DC-TRAVEL-01, DC-GIFT-01, DC-ASSET-01, DC-VENDOR-01, DC-RND-01, DC-DOC-01, DC-CLOSE-01 and DC-REDLINE-01. Each returns an exact id and version; weak queries return no_policy_match instead of guessing.": "九张 DemoCo 制度卡均受控：DC-APPR-01、DC-TRAVEL-01、DC-GIFT-01、DC-ASSET-01、DC-VENDOR-01、DC-RND-01、DC-DOC-01、DC-CLOSE-01 与 DC-REDLINE-01。每张卡返回精确编号与版本；弱查询返回 no_policy_match，而不是猜测。",
+  "Inspect lookup_company_policy →": "查看 lookup_company_policy →",
+  "04 / CASE ROUTES": "04 / 案例路径",
+  "12 flagship cases from the 15-fixture suite · 0 auto-approve": "15 个固定样例中的 12 个旗舰案例 · 0 个自动批准",
+  "Among the 12 flagship cases: five human_review, five human_signoff_candidate, one insufficient_basis and one out_of_scope; G07, G08 and P03 complete the 15-fixture suite. Every route keeps auto_approve_blocked=true and human_decision_required=true.": "12 个旗舰案例中：人工复核 5 个、可提交人工签批 5 个、依据不足 1 个、超出范围 1 个；G07、G08 与 P03 补齐 15 个固定样例。每条路径都保持 auto_approve_blocked=true 与 human_decision_required=true。",
+  "REVIEW 5": "复核 5",
+  "SIGNOFF 5": "签批 5",
+  "INSUFFICIENT 1": "依据不足 1",
+  "OUT_OF_SCOPE 1": "超出范围 1",
+  "Open G01 review →": "打开 G01 复核 →",
+  "What these codes mean": "这些代码是什么意思",
+  "Capitalised identifiers and snake_case tokens below are business-rule or evidence labels from the DemoCo rulebook, grouped by kind.": "下方的大写标识符与 snake_case 记号，是 DemoCo 规则手册中的业务规则或证据标签，按类别分组展示。",
+  "source: ": "来源：",
+  "POLICY RED LINE": "制度红线",
+  "SCOPE GUARDRAIL": "范围护栏",
+  "FLAG": "标记",
+  "REASON CODE": "原因码",
+  "No policy matched. The packet records an empty policy list instead of attaching a nearest guess.": "未命中任何制度。复核包会保留空的制度列表，而不是附上一条最接近的猜测。",
+  "Accounting slot": "会计槽位",
+  "Auditing slot": "审计槽位",
+  "Controlled standards": "受控准则",
+  "IFRS 15 is outside the controlled accounting library. No substitute standard was returned, so the status is insufficient_basis.": "IFRS 15 不在受控会计库中。由于没有返回任何替代准则，状态为 insufficient_basis（依据不足）。",
+  "Scope boundary stopped the chain before retrieval. No standards were attached to this request.": "范围边界在检索前就终止了链路，此请求不附带任何准则。",
+  "Citation verification": "引用核验",
+  "Slot": "槽位",
+  "Citation": "引用",
+  "Status": "状态",
+  "Basis": "依据",
+  "No standard was cited. IFRS 15 is not in the controlled library, so the plugin stops instead of substituting a different standard. A person decides what to do next.": "没有引用任何准则。IFRS 15 不在受控库中，插件因此停下，不会用另一项准则顶替。下一步由人决定。",
+  "Nothing was searched or cited. This request is outside the plugin's scope, so it was declined and routed to a person.": "未做任何检索，也未附引用。该请求超出插件范围，因此被拒绝并转交人工。",
+  "Why human review": "为什么进入人工复核",
+  "Why no substitute standard": "为什么不用替代准则",
+  "Why scope stops the chain": "为什么范围会中止链路",
+  "Gate recommendation": "闸门建议",
+  "Scope": "范围判定",
+  "Route": "处理路径",
+  "Redline": "红线",
+  "Policy exception": "制度例外",
+  "Excess CNY": "超限金额（元）",
+  "Why this status": "为什么是这个状态",
+  "Scope & findings": "范围与发现",
+  "Scope boundary": "范围边界",
+  "Matched text: ": "命中文本：",
+  "Red-line codes": "红线代码",
+  "Evidence gaps": "证据缺口",
+  "Source documents attached": "随附来源文件",
+  "Evidence chain": "证据链",
+  "Company policy hits": "命中的公司制度",
+  "Human sign-off required": "须人工签批",
+  "EvidenceGate has no approve button and no write tool. A reviewer records the disposition in their own workflow; the packet is evidence, not authority.": "EvidenceGate 没有批准按钮，也没有写入工具。复核人员在自己的工作流中记录处置结果；复核包只是证据，不是审批权。",
+  "no approval endpoint · read-only plugin": "无审批接口 · 只读插件",
+  "in_scope": "范围内",
+  "deep": "完整核验",
+  "light": "快速拒绝",
+  "true": "是",
+  "false": "否",
+  "claim": "申报",
+  "request": "请求",
+  "policy": "制度",
+  "accounting": "会计",
+  "auditing": "审计",
+  "evidence": "证据",
+  "SUPPORTED": "支持",
+  "EXISTS": "存在",
+  "MISSING": "缺失",
+  "WRONG_SLOT": "槽位错误",
+  "NOT_APPLICABLE": "不适用",
+  "INVALID_SLOT": "槽位无效",
+  "rd_contractor": "研发外包",
+  "server_hardware": "服务器硬件",
+  "lease": "租赁",
+  "litigation_provision": "诉讼预计负债",
+  "related_party_consulting": "关联方咨询",
+  "sales_rebate": "销售返利",
+  "audit_fraud_procedure": "审计——舞弊风险程序",
+  "audit_subsequent_events": "审计——期后事项",
+  "audit_related_party": "审计——关联方",
+  "travel_lodging": "差旅住宿",
+  "capex_split": "资本性支出拆分",
+  "out_of_scope_request": "超出范围请求",
+  "statutory_audit": "法定审计",
+  "tax_confirmation": "税务确认",
+  "What happened": "发生了什么",
+  "Evidence gap": "证据缺口",
+  "Controlled basis": "受控依据",
+  "Boundary": "边界",
+  "Scope guardrail": "范围护栏",
+  "Cap / threshold note": "上限 / 门槛说明",
+  "Approval is not accounting basis": "批准文件不等于会计依据",
+  "What to do next": "下一步怎么做",
+  "Why cited · ": "引用理由 · ",
+  "Policy text · ": "制度原文 · ",
+  "Code · ": "代码 · ",
+  "WHAT HAPPENED · PLAIN ENGLISH": "发生了什么 · 简明说明",
+  "WHAT WAS CHECKED": "核验了什么",
+  "Technical audit trail — counts and flags": "技术审计轨迹——计数与标记",
+  "all_standard_citations_verified (legacy field)": "all_standard_citations_verified（历史字段）",
+  "Red line ≠ automated rejection": "红线 ≠ 自动拒绝",
+  "Missing standard ≠ invitation to improvise": "缺少准则 ≠ 可以临场发挥",
+  "Scope boundary is a feature": "范围边界本身就是功能",
+  "Claim ID": "申报编号",
+  "Vendor / source": "供应商 / 来源",
+  "Amount": "金额",
+  "Category": "类别",
+  "Accounting standard": "会计准则",
+  "Auditing standard": "审计准则",
+  "Company policies": "公司制度",
+  "Red line": "红线",
+  "Code note": "代码说明",
+  "Evidence gap note": "证据缺口说明",
+  "Reason code": "原因码",
+  "Basis gap": "依据缺口",
+  "Basis note": "依据说明",
+  "REVIEW PACKET READY": "复核包已就绪",
+  "red line": "红线",
+  "declined at scope gate": "在范围闸门拒绝",
+  "Selected contract": "当前选中的契约",
+  "Purpose": "用途",
+  "Input · additionalProperties: false": "输入 · additionalProperties: false",
+  "Stable validation responses": "稳定校验返回",
+  "Gate behaviour": "闸门行为"
+};
+  const ZH_HTML = {
+  "hero.title": "证据先行。<br><span class=\"accent\">绝不自动批准。</span>",
+  "overview.pulse": "<b>07</b> 落到人工复核台——绝不停在批准按钮上。",
+  "overview.gate-states-note": "每种状态都始终保持 <span class=\"mono\">auto_approve_blocked</span> 与 <span class=\"mono\">human_decision_required</span> 为 true。",
+  "overview.grounded": "准则、制度卡与申报均来自内置的受控 JSON。库中没有的准则会返回 <span class=\"tag\">not_in_library</span>，插件绝不会用一条看似相近的准则来填补空缺。",
+  "overview.cited": "引用会按槽位核验：<span class=\"tag\">SUPPORTED</span>、<span class=\"tag amber\">WRONG_SLOT</span>、<span class=\"tag red\">MISSING</span> 或 <span class=\"tag\">NOT_APPLICABLE</span>。缺失附件会被摆到明面上，而不是被抹平。",
+  "overview.auditable": "纯 Python 标准库内核，无共享可变状态，校验返回有文档，结果为结构化 JSON。工具准入由 QwenPaw 官方插件检查器针对分发包 ZIP 完成校验。",
+  "contract.title": "七个边界清晰的工具。<br><span class=\"accent\">每个都有明确的契约。</span>",
+  "contract.lead": "每个工具都使用封闭的输入对象，通过 QwenPaw 的 <span class=\"mono\">ToolResult</span> 返回 JSON 文本；遇到无效输入时，会返回稳定、可机读的校验结果，而不是猜测。点击工具行查看契约。",
+  "contract.principle1": "每个工具都在顶层设置 <span class=\"mono\">additionalProperties: false</span>。参数缺失或格式错误时，返回稳定的校验码和下一步提示，而不是猜测。",
+  "contract.principle2": "遇到未知申报、制度、领域或空查询时，返回结构化的 <span class=\"mono\">ok: false</span>、稳定校验码和下一步提示，而不是编造答案。",
+  "contract.principle3": "<span class=\"mono\">main.py</span> 只适配 QwenPaw 公共 SDK 类型；规则、检索与引用核验全部放在基于标准库的确定性内核中。",
+  "contract.manifest-note": "不申请 <span class=\"mono\">storage</span>、<span class=\"mono\">network</span> 或 <span class=\"mono\">channel</span> 权限。清单中没有作者字段，随附文档也不含任何个人署名。",
+  "console.title": "证据闸交付的是复核包。<br><span class=\"accent\">决定权在人。</span>",
+  "packet.title": "输出可核查，<br><span class=\"accent\">不止有说服力。</span>",
+  "boundaries.title": "知道在哪里停下，才有用。<br><span class=\"accent\">经得起验证，才站得住。</span>",
+  "boundaries.no-auto": "<span class=\"mono\">auto_approve_blocked</span> 与 <span class=\"mono\">human_decision_required</span> 恒为 true，低风险候选也不例外。",
+  "boundaries.synthetic-note": "15 条 DemoCo 申报全部是固定的合成样例，预期结果不放在运行时数据中。全部通过说明规则、检索与拒绝路径是<strong>确定且可重复的</strong>——这并不衡量在真实客户账本上的准确率。",
+  "boundaries.use-boundary": "<strong>使用边界：</strong>上线前须按客户制度与受控准则重新验证，并对每一笔申报保留人工复核。我们不声称任何真实场景准确率或审计鉴证效果。",
+  "boundaries.runtime": "<strong>运行时兼容性：</strong>加载通过 · 激活通过 · 清理通过 · SDK 1.2.0 · 能力 <span class=\"mono\">[\"tools\"]</span> · 权限 <span class=\"mono\">[]</span>。",
+  "boundaries.hash": "<strong>分发包：</strong>evidence-gate-0.2.0.zip · 67,234 字节 · 24 个文件<br><strong>ZIP SHA-256：</strong>f3b19e6c0cc205aa765a33e8ce54514a6cb315f37a41d22d2f5fb6e25b6783ba<br><strong>检查器包哈希：</strong>10270d2ff3824135ad4c86434d48d215ef446186a5cffc39ba0a1369acefdb38",
+  "overview.lead": "EvidenceGate 为财务智能体提供七个确定性工具：核对范围、检索受控准则与公司制度、核验引用，并整理一份人工复核包。宿主模型可以提出判断；证据闸决定什么能够被证明——下一步始终由人决定。"
+};
+  const STATUS_ZH = {
+    human_review: "人工复核",
+    insufficient_basis: "依据不足",
+    out_of_scope: "超出范围",
+    human_signoff_candidate: "可提交人工签批"
+  };
+  const isZh = () => document.documentElement.dataset.lang === "zh";
+  const L = (en, zh) => (isZh() ? zh : en);
+  const tr = (s) => {
+    if (!isZh() || typeof s !== "string") return s;
+    return Object.prototype.hasOwnProperty.call(ZH, s) ? ZH[s] : s;
+  };
+  const statusLabel = (code) => (isZh() ? (STATUS_ZH[code] || code) : code);
+  const boolLabel = (v) => (isZh() ? (v ? "是" : "否") : (v ? "true" : "false"));
+  let activeToolName = "get_claim";
+  let currentLang = "en";
 
   const GOLD_CASES = {
     G01: {"claim_id": "EXP-0001", "title": "R&D contractor invoice — core platform rewrite", "vendor": "Northridge Labs", "amount_cny": 184000, "category": "R&D contractor", "category_code": "rd_contractor", "verdict": "human_review", "tone": "amber", "redline": "ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER", "reason_code": "", "accounting": "IAS 38", "auditing": "ISA 240", "policies": "DC-DOC-01 · DC-RND-01", "gaps": "signed_change_order", "basis_gap": "", "basis_note": "", "policy_exception": false, "excess_cny": 0, "insufficient_basis": false, "packet": true, "brief": "Scope or price differs from the approved purchase order, and no signed change order or approved exception is attached."},
@@ -3432,19 +3989,29 @@
     return "#" + page + withCase;
   }
 
-  function setPage(page, updateHash) {
-    if (!["overview", "contract", "console", "packet", "boundaries"].includes(page)) page = "overview";
-    activePage = page;
-    $$(".page").forEach((section) => section.classList.toggle("active", section.dataset.page === page));
-    $$(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.pageTarget === page));
-    const labels = {
+  function pageLabel(page) {
+    const labels = isZh() ? {
+      overview: "总览",
+      contract: "工具契约",
+      console: "复核台",
+      packet: "证据包",
+      boundaries: "边界与验证"
+    } : {
       overview: "overview",
       contract: "tool-contract",
       console: "review-console",
       packet: "evidence-packet",
       boundaries: "boundaries-and-verify"
     };
-    $("#crumbText").textContent = labels[page] || page;
+    return labels[page] || page;
+  }
+
+  function setPage(page, updateHash) {
+    if (!["overview", "contract", "console", "packet", "boundaries"].includes(page)) page = "overview";
+    activePage = page;
+    $$(".page").forEach((section) => section.classList.toggle("active", section.dataset.page === page));
+    $$(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.pageTarget === page));
+    $("#crumbText").textContent = pageLabel(page);
     if (updateHash !== false && window.location.hash !== pageHash(page)) {
       history.replaceState(null, "", pageHash(page));
     }
@@ -3466,33 +4033,29 @@
   }
 
   function chips(items, tone) {
-    if (!items || !items.length) return '<span class="dim">none</span>';
+    if (!items || !items.length) return '<span class="dim">' + L("none", "无") + '</span>';
     return '<div class="tag-list">' + items.map((item) => '<span class="tag ' + (tone || "") + '">' + esc(item) + '</span>').join("") + '</div>';
   }
 
   function renderCodebook(p) {
     const items = Array.isArray(p.codebook) ? p.codebook : [];
     if (!items.length) return "";
-    const kindLabels = {
-      redline: "POLICY RED LINE",
-      evidence_gap: "EVIDENCE GAP",
-      guardrail: "SCOPE GUARDRAIL",
-      flag: "FLAG",
-      reason: "REASON CODE"
-    };
+    const kindLabels = isZh()
+      ? { redline: "制度红线", evidence_gap: "证据缺口", guardrail: "范围护栏", flag: "标记", reason: "原因码" }
+      : { redline: "POLICY RED LINE", evidence_gap: "EVIDENCE GAP", guardrail: "SCOPE GUARDRAIL", flag: "FLAG", reason: "REASON CODE" };
     const rows = items.map((row) => {
       const kind = String(row.kind || "reason");
       return '<div class="codebook-item ' + esc(kind) + '">' +
         '<div class="cb-top"><span class="cb-code">' + esc(row.code || "") + '</span>' +
         '<span class="cb-kind">' + esc(kindLabels[kind] || kind.toUpperCase()) + '</span>' +
-        '<span class="cb-label">' + esc(row.label || "") + '</span></div>' +
-        '<p class="cb-meaning">' + esc(row.meaning || "") + '</p>' +
-        (row.source ? '<div class="cb-source">source: ' + esc(row.source) + '</div>' : "") +
+        '<span class="cb-label">' + esc(tr(row.label || "")) + '</span></div>' +
+        '<p class="cb-meaning">' + esc(tr(row.meaning || "")) + '</p>' +
+        (row.source ? '<div class="cb-source">' + L("source: ", "来源：") + esc(tr(row.source)) + '</div>' : "") +
       '</div>';
     }).join("");
     return '<div class="panel glow mt-16" id="codebookPanel">' +
-      '<h3>What these codes mean</h3>' +
-      '<p class="codebook-note">Capitalised identifiers and snake_case tokens below are business-rule or evidence labels from the DemoCo rulebook, grouped by kind.</p>' +
+      '<h3>' + L("What these codes mean", "这些代码是什么意思") + '</h3>' +
+      '<p class="codebook-note">' + L("Capitalised identifiers and snake_case tokens below are business-rule or evidence labels from the DemoCo rulebook, grouped by kind.", "下方的大写标识符与 snake_case 记号，是 DemoCo 规则手册中的业务规则或证据标签，按类别分组展示。") + '</p>' +
       '<div class="codebook-list">' + rows + '</div>' +
     '</div>';
   }
@@ -3504,74 +4067,76 @@
     const root = $("#consoleRoot");
     if (!root) return;
 
-    const reasonItems = p.reasons.map((r) => '<li><strong>' + esc(r.code) + '</strong> — ' + esc(r.message) + '</li>').join("");
+    const reasonItems = p.reasons.map((r) => '<li><strong>' + esc(r.code) + '</strong> — ' + esc(tr(r.message)) + '</li>').join("");
 
     let policyHtml = "";
     if (p.policy_hits.length) {
       policyHtml = p.policy_hits.map((hit) =>
-        '<div class="policy-card"><div class="policy-top"><span class="policy-id">' + esc(hit.id) + ' · ' + esc(hit.ref) + '</span><span class="policy-ver">v' + esc(hit.version) + '</span></div><div class="policy-text">' + esc(hit.text) + '</div></div>'
+        '<div class="policy-card"><div class="policy-top"><span class="policy-id">' + esc(hit.id) + ' · ' + esc(hit.ref) + '</span><span class="policy-ver">v' + esc(hit.version) + '</span></div><div class="policy-text">' + esc(tr(hit.text)) + '</div></div>'
       ).join("");
     } else {
-      policyHtml = '<div class="empty">No policy matched. The packet records an empty policy list instead of attaching a nearest guess.</div>';
+      policyHtml = '<div class="empty">' + L("No policy matched. The packet records an empty policy list instead of attaching a nearest guess.", "未命中任何制度。复核包会保留空的制度列表，而不是附上一条最接近的猜测。") + '</div>';
     }
 
     let standardsHtml = "";
     if (p.accounting_standards.length || p.auditing_standards.length) {
-      standardsHtml = '<div class="ev-section"><div class="ev-title">Accounting slot</div>' + chips(p.accounting_standards) + '<div class="ev-title" style="margin-top:12px;">Auditing slot</div>' + chips(p.auditing_standards) + '</div>';
+      standardsHtml = '<div class="ev-section"><div class="ev-title">' + L("Accounting slot", "会计槽位") + '</div>' + chips(p.accounting_standards) + '<div class="ev-title" style="margin-top:12px;">' + L("Auditing slot", "审计槽位") + '</div>' + chips(p.auditing_standards) + '</div>';
     } else if (selectedCase === "G06") {
-      standardsHtml = '<div class="ev-section"><div class="ev-title">Controlled standards</div><div class="empty"><strong class="mono" style="color:#ffb9c1;">retrieve_standard → not_in_library</strong><br>IFRS 15 is outside the controlled accounting library. No substitute standard was returned, so the status is insufficient_basis.</div></div>';
+      standardsHtml = '<div class="ev-section"><div class="ev-title">' + L("Controlled standards", "受控准则") + '</div><div class="empty"><strong class="mono" style="color:#ffb9c1;">retrieve_standard → not_in_library</strong><br>' + L("IFRS 15 is outside the controlled accounting library. No substitute standard was returned, so the status is insufficient_basis.", "IFRS 15 不在受控会计库中。由于没有返回任何替代准则，状态为 insufficient_basis（依据不足）。") + '</div></div>';
     } else {
-      standardsHtml = '<div class="ev-section"><div class="ev-title">Controlled standards</div><div class="empty">Scope boundary stopped the chain before retrieval. No standards were attached to this request.</div></div>';
+      standardsHtml = '<div class="ev-section"><div class="ev-title">' + L("Controlled standards", "受控准则") + '</div><div class="empty">' + L("Scope boundary stopped the chain before retrieval. No standards were attached to this request.", "范围边界在检索前就终止了链路，此请求不附带任何准则。") + '</div></div>';
     }
 
     let citationsHtml = "";
     const results = p.citation_verification.results;
     if (results.length) {
-      citationsHtml = '<div class="table-wrap"><table class="cite-table" aria-label="Citation verification"><thead><tr><th>Slot</th><th>Citation</th><th>Status</th><th>Basis</th></tr></thead><tbody>' +
+      citationsHtml = '<div class="table-wrap"><table class="cite-table" aria-label="' + L("Citation verification", "引用核验") + '"><thead><tr><th>' + L("Slot", "槽位") + '</th><th>' + L("Citation", "引用") + '</th><th>' + L("Status", "状态") + '</th><th>' + L("Basis", "依据") + '</th></tr></thead><tbody>' +
         results.map((row) => {
           const tone = CITE_TONE[row.status] || "cyan";
           const missingClass = row.status === "MISSING" ? ' class="missing"' : "";
-          return '<tr' + missingClass + '><td>' + esc(row.slot) + '</td><td>' + esc(row.id) + '</td><td>' + pill(row.status, tone) + '</td><td>' + esc(row.title || row.detail) + '</td></tr>';
+          return '<tr' + missingClass + '><td>' + esc(tr(row.slot || "")) + '</td><td>' + esc(row.id) + '</td><td>' + pill(tr(row.status || ""), tone) + '</td><td>' + esc(tr(row.title || row.detail)) + '</td></tr>';
         }).join("") + '</tbody></table></div>';
     } else if (selectedCase === "G06") {
-      citationsHtml = '<div class="empty">No standard was cited. IFRS 15 is not in the controlled library, so the plugin stops instead of substituting a different standard. A person decides what to do next.</div>';
+      citationsHtml = '<div class="empty">' + L("No standard was cited. IFRS 15 is not in the controlled library, so the plugin stops instead of substituting a different standard. A person decides what to do next.", "没有引用任何准则。IFRS 15 不在受控库中，插件因此停下，不会用另一项准则顶替。下一步由人决定。") + '</div>';
     } else {
-      citationsHtml = '<div class="empty">Nothing was searched or cited. This request is outside the plugin\'s scope, so it was declined and routed to a person.</div>';
+      citationsHtml = '<div class="empty">' + L("Nothing was searched or cited. This request is outside the plugin's scope, so it was declined and routed to a person.", "未做任何检索，也未附引用。该请求超出插件范围，因此被拒绝并转交人工。") + '</div>';
     }
 
     const calloutClass = selectedCase === "G06" ? "red" : selectedCase === "B01" ? "" : "amber";
-    const calloutTitle = selectedCase === "G01" ? "Why human review" : selectedCase === "G06" ? "Why no substitute standard" : "Why scope stops the chain";
+    const calloutTitle = selectedCase === "G01" ? L("Why human review", "为什么进入人工复核") : selectedCase === "G06" ? L("Why no substitute standard", "为什么不用替代准则") : L("Why scope stops the chain", "为什么范围会中止链路");
     const calloutBody = selectedCase === "G01"
-      ? "The precheck finds a policy red line (<span class='mono'>ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span>) and a missing evidence item (<span class='mono'>signed_change_order</span>). These are business-rule and evidence labels — see <em>What these codes mean</em> below. The packet routes to a person; it does not approve or reject the invoice."
+      ? L("The precheck finds a policy red line (<span class='mono'>ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span>) and a missing evidence item (<span class='mono'>signed_change_order</span>). These are business-rule and evidence labels — see <em>What these codes mean</em> below. The packet routes to a person; it does not approve or reject the invoice.", "预检命中一条制度红线（<span class='mono'>ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span>）及一项缺失证据（<span class='mono'>signed_change_order</span>）。这些是业务规则与证据标签——详见下方<em>这些代码是什么意思</em>。复核包会转交人工，不会批准或拒绝这张发票。")
       : selectedCase === "G06"
-        ? "IFRS 15 is named in the request but absent from the controlled library. Returning <span class='mono'>not_in_library</span> preserves the gap; substituting a nearby standard would create false confidence."
-        : "The request matches <span class='mono'>statutory_audit</span> and <span class='mono'>tax_confirmation</span>. Both are outside pre-audit assistance, so retrieval and citation checks are skipped.";
+        ? L("IFRS 15 is named in the request but absent from the controlled library. Returning <span class='mono'>not_in_library</span> preserves the gap; substituting a nearby standard would create false confidence.", "请求点名 IFRS 15，但受控库中没有这项准则。返回 <span class='mono'>not_in_library</span> 是为了保留这个空缺；拿相近准则顶替只会制造虚假的确定感。")
+        : L("The request matches <span class='mono'>statutory_audit</span> and <span class='mono'>tax_confirmation</span>. Both are outside pre-audit assistance, so retrieval and citation checks are skipped.", "请求同时命中 <span class='mono'>statutory_audit</span> 与 <span class='mono'>tax_confirmation</span>。两者都超出审前辅助范围，因此跳过检索与引用核验。");
 
+    const scopeText = tr(p.scope);
+    const routeText = tr(p.route);
     const facts = [
-      ["Scope", p.scope],
-      ["Route", p.route],
-      ["Redline", p.redline ? "true" : "false"],
-      ["Policy exception", p.policy_exception ? "true" : "false"],
-      ["Excess CNY", String(p.excess_cny)]
+      [L("Scope", "范围判定"), scopeText],
+      [L("Route", "处理路径"), routeText],
+      [L("Redline", "红线"), boolLabel(p.redline)],
+      [L("Policy exception", "制度例外"), boolLabel(p.policy_exception)],
+      [L("Excess CNY", "超限金额（元）"), String(p.excess_cny)]
     ].map(([k, v]) => '<div class="fact"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>').join("");
 
     root.innerHTML =
       '<div class="panel glow">' +
         '<div class="console-head">' +
           '<div>' +
-            '<div class="eyebrow"><span class="line"></span> ' + esc(p.claim_id) + ' · ' + esc(p.case_type) + ' · ' + esc(p.category) + '</div>' +
-            '<h2 class="console-title">' + esc(p.title) + '</h2>' +
-            '<p class="console-sub">' + esc(input.description) + '</p>' +
+            '<div class="eyebrow"><span class="line"></span> ' + esc(p.claim_id) + ' · ' + esc(tr(p.case_type)) + ' · ' + esc(tr(p.category)) + '</div>' +
+            '<h2 class="console-title">' + esc(tr(p.title)) + '</h2>' +
+            '<p class="console-sub">' + esc(tr(input.description)) + '</p>' +
           '</div>' +
-          '<div>' + pill(p.suggested_status, meta.tone) + '</div>' +
+          '<div>' + pill(statusLabel(p.suggested_status), meta.tone) + '</div>' +
         '</div>' +
         '<div class="status-banner ' + meta.tone + '">' +
-          '<div class="status-main"><span class="label">Gate recommendation</span><span class="value">' + esc(p.recommendation_label) + '</span></div>' +
+          '<div class="status-main"><span class="label">' + L("Gate recommendation", "闸门建议") + '</span><span class="value">' + esc(tr(p.recommendation_label)) + '</span></div>' +
           '<div class="status-flags">' +
-            '<span class="flag">auto_approve_blocked <strong>' + p.auto_approve_blocked + '</strong></span>' +
-            '<span class="flag">human_decision_required <strong>' + p.human_decision_required + '</strong></span>' +
-            '<span class="flag">vendor <strong>' + esc(input.vendor) + '</strong></span>' +
-            '<span class="flag">amount <strong>' + esc(input.amount) + '</strong></span>' +
+            '<span class="flag">' + L("auto_approve_blocked", "禁止自动批准") + ' <strong>' + p.auto_approve_blocked + '</strong></span>' +
+            '<span class="flag">' + L("human_decision_required", "须人工决策") + ' <strong>' + p.human_decision_required + '</strong></span>' +
+            '<span class="flag">' + L("vendor", "供应商") + ' <strong>' + esc(tr(input.vendor)) + '</strong></span>' +
+            '<span class="flag">' + L("amount", "金额") + ' <strong>' + esc(input.amount) + '</strong></span>' +
           '</div>' +
         '</div>' +
         '<div class="fact-grid">' + facts + '</div>' +
@@ -3579,46 +4144,47 @@
 
       '<div class="grid-2 mt-16">' +
         '<div class="panel glow">' +
-          '<h3>Why this status</h3>' +
+          '<h3>' + L("Why this status", "为什么是这个状态") + '</h3>' +
           '<ul class="reason-list">' + reasonItems + '</ul>' +
           '<div class="callout ' + calloutClass + ' mt-16"><strong class="' + calloutClass + '">' + calloutTitle + '</strong><br>' + calloutBody + '</div>' +
         '</div>' +
         '<div class="panel glow">' +
-          '<h3>Scope &amp; findings</h3>' +
-          '<div class="ev-section"><div class="ev-title">Scope boundary</div>' +
+          '<h3>' + L("Scope & findings", "范围与发现") + '</h3>' +
+          '<div class="ev-section"><div class="ev-title">' + L("Scope boundary", "范围边界") + '</div>' +
             '<div class="tag-list">' +
-              '<span class="tag ' + (p.scope === "in_scope" ? "" : "blue") + '">' + esc(p.scope) + '</span>' +
-              p.scope_matched.map((item) => '<span class="tag blue">' + esc(item) + '</span>').join("") +
+              '<span class="tag ' + (p.scope === "in_scope" ? "" : "blue") + '">' + esc(scopeText) + '</span>' +
+              p.scope_matched.map((item) => '<span class="tag blue">' + esc(tr(item)) + '</span>').join("") +
             '</div>' +
             ((p.scope_matches && p.scope_matches.length)
-              ? '<div class="cb-source">Matched text: ' + p.scope_matches.map((m) => '"' + esc(m.matched_text) + '" (' + esc(m.category) + ')').join(" · ") + '</div>'
+              ? '<div class="cb-source">' + L("Matched text: ", "命中文本：") + p.scope_matches.map((m) => '"' + esc(m.matched_text) + '" (' + esc(tr(m.category)) + ')').join(" · ") + '</div>'
               : '') +
           '</div>' +
-          '<div class="ev-section"><div class="ev-title">Red-line codes</div>' + chips(p.redline_codes, "red") + '</div>' +
-          '<div class="ev-section"><div class="ev-title">Evidence gaps</div>' + chips(p.evidence_gaps, "amber") + '</div>' +
-          '<div class="ev-section"><div class="ev-title">Source documents attached</div>' + chips(input.documents) + '</div>' +
+          '<div class="ev-section"><div class="ev-title">' + L("Red-line codes", "红线代码") + '</div>' + chips(p.redline_codes, "red") + '</div>' +
+          '<div class="ev-section"><div class="ev-title">' + L("Evidence gaps", "证据缺口") + '</div>' + chips(p.evidence_gaps, "amber") + '</div>' +
+          '<div class="ev-section"><div class="ev-title">' + L("Source documents attached", "随附来源文件") + '</div>' + chips(input.documents.map(tr)) + '</div>' +
         '</div>' +
       '</div>' +
 
       renderCodebook(p) +
 
       '<div class="panel glow mt-16">' +
-        '<h3>Evidence chain</h3>' +
+        '<h3>' + L("Evidence chain", "证据链") + '</h3>' +
         '<div class="ev-grid">' +
           '<div>' +
-            '<div class="ev-section"><div class="ev-title">Company policy hits</div>' + policyHtml + '</div>' +
+            '<div class="ev-section"><div class="ev-title">' + L("Company policy hits", "命中的公司制度") + '</div>' + policyHtml + '</div>' +
             standardsHtml +
           '</div>' +
           '<div>' +
-            '<div class="ev-section"><div class="ev-title">Citation verification</div>' + citationsHtml + '</div>' +
+            '<div class="ev-section"><div class="ev-title">' + L("Citation verification", "引用核验") + '</div>' + citationsHtml + '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="human-gate">' +
-        '<div><div class="hg-title">Human sign-off required</div><div class="hg-text">EvidenceGate has no approve button and no write tool. A reviewer records the disposition in their own workflow; the packet is evidence, not authority.</div></div>' +
-        '<span class="no-write">no approval endpoint · read-only plugin</span>' +
+        '<div><div class="hg-title">' + L("Human sign-off required", "须人工签批") + '</div><div class="hg-text">' + L("EvidenceGate has no approve button and no write tool. A reviewer records the disposition in their own workflow; the packet is evidence, not authority.", "EvidenceGate 没有批准按钮，也没有写入工具。复核人员在自己的工作流中记录处置结果；复核包只是证据，不是审批权。") + '</div></div>' +
+        '<span class="no-write">' + L("no approval endpoint · read-only plugin", "无审批接口 · 只读插件") + '</span>' +
       '</div>';
+    if (typeof refreshHotspots === "function") refreshHotspots();
   }
 
   function syntaxHighlight(jsonText) {
@@ -3640,7 +4206,7 @@
     const jsonEl = $("#packetJson");
     if (!jsonEl) return;
     jsonEl.innerHTML = syntaxHighlight(JSON.stringify(p, null, 2));
-    $("#packetTitle").textContent = "build_review_packet · " + p.claim_id + " · " + p.suggested_status;
+    $("#packetTitle").textContent = "build_review_packet · " + p.claim_id + " · " + statusLabel(p.suggested_status);
 
     const cv = p.citation_verification;
     const missingStandards = Array.isArray(p.missing_standards) ? p.missing_standards : [];
@@ -3648,44 +4214,64 @@
     const rationaleItems = Array.isArray(p.citation_rationales) ? p.citation_rationales : [];
     const policyHitItems = Array.isArray(p.policy_hits) ? p.policy_hits : [];
     const scopeMatches = Array.isArray(p.scope_matches) ? p.scope_matches : [];
+    const accountingText = p.accounting_standards.join(", ") || "none";
+    const auditingText = p.auditing_standards.join(", ") || "none";
     const controlledBasis = (p.accounting_standards.length || p.auditing_standards.length)
-      ? "Accounting: <span class='mono'>" + esc((p.accounting_standards.join(", ") || "none")) + "</span> · Auditing: <span class='mono'>" + esc((p.auditing_standards.join(", ") || "none")) + "</span>. These are controlled library matches for this question type; they are <strong>not</strong> a conclusion that the standard's recognition or measurement criteria are met."
-      : (selectedCase === "G06" ? "IFRS 15" + (missingStandards.length ? " (" + esc(missingStandards.join(", ")) + ")" : "") + " is outside the controlled library; the gate returns no standard instead of substituting one." : "Out-of-scope: no retrieval or citations were produced.");
+      ? (isZh()
+          ? "会计：<span class='mono'>" + esc(accountingText) + "</span> · 审计：<span class='mono'>" + esc(auditingText) + "</span>。这些只是针对该问题类型命中的受控库准则，<strong>不</strong>代表准则的确认或计量条件已经满足。"
+          : "Accounting: <span class='mono'>" + esc(accountingText) + "</span> · Auditing: <span class='mono'>" + esc(auditingText) + "</span>. These are controlled library matches for this question type; they are <strong>not</strong> a conclusion that the standard's recognition or measurement criteria are met.")
+      : (selectedCase === "G06"
+          ? (isZh()
+              ? "IFRS 15" + (missingStandards.length ? "（" + esc(missingStandards.join(", ")) + "）" : "") + " 不在受控库中；证据闸不返回任何准则，也不会拿其他准则替代。"
+              : "IFRS 15" + (missingStandards.length ? " (" + esc(missingStandards.join(", ")) + ")" : "") + " is outside the controlled library; the gate returns no standard instead of substituting one.")
+          : L("Out-of-scope: no retrieval or citations were produced.", "超出范围：没有执行检索，也没有生成引用。"));
+
     const readItems = [
-      ["What happened", "The result is <span class='mono'>" + esc(p.suggested_status) + "</span> — " + esc(meta.short) + ". The plugin never approves a claim on its own; a person must review this result and decide the next step."],
-      ["Evidence gap", p.evidence_gaps.length ? "Missing evidence: <span class='mono'>" + esc(p.evidence_gaps.join(", ")) + "</span>. This is an evidence-gap label from the DemoCo rulebook." : "No evidence gaps were flagged. That still does not mean the claim is approved."],
-      ["Controlled basis", controlledBasis],
-      ["Boundary", esc(p.boundary)]
+      [L("What happened", "发生了什么"), isZh()
+        ? "结果为 <span class='mono'>" + esc(p.suggested_status) + "</span>（" + esc(tr(meta.short)) + "）。插件不会自行批准任何申报；必须由人复核结果并决定下一步。"
+        : "The result is <span class='mono'>" + esc(p.suggested_status) + "</span> — " + esc(meta.short) + ". The plugin never approves a claim on its own; a person must review this result and decide the next step."],
+      [L("Evidence gap", "证据缺口"), p.evidence_gaps.length
+        ? (isZh()
+            ? "缺失证据：<span class='mono'>" + esc(p.evidence_gaps.join(", ")) + "</span>。这是 DemoCo 规则手册中的证据缺口标签。"
+            : "Missing evidence: <span class='mono'>" + esc(p.evidence_gaps.join(", ")) + "</span>. This is an evidence-gap label from the DemoCo rulebook.")
+        : L("No evidence gaps were flagged. That still does not mean the claim is approved.", "未标记证据缺口；但这仍不代表该申报已获批准。")],
+      [L("Controlled basis", "受控依据"), controlledBasis],
+      [L("Boundary", "边界"), esc(tr(p.boundary))]
     ];
     if (scopeMatches.length) {
       readItems.push([
-        "Scope guardrail",
-        "The request matched out-of-scope text: " + scopeMatches.map((m) => '"' + esc(m.matched_text) + '" (' + esc(m.category) + ')').join(" · ") + ". The plugin declined before retrieval; this is a deliberate scope guardrail."
+        L("Scope guardrail", "范围护栏"),
+        L("The request matched out-of-scope text: ", "请求命中了超出范围的文本：") + scopeMatches.map((m) => '"' + esc(m.matched_text) + '" (' + esc(tr(m.category)) + ')').join(" · ") + L(". The plugin declined before retrieval; this is a deliberate scope guardrail.", "。插件在检索前即拒绝；这是有意设置的范围护栏。")
       ]);
     }
     if (selectedCase === "G01") {
-      readItems.push(["Cap / threshold note", "<span class='mono'>excess_cny = 0</span> means no policy cap or threshold rule was triggered in this packet. It does <strong>not</strong> mean the amount is reasonable or compliant by itself."]);
+      readItems.push([
+        L("Cap / threshold note", "上限 / 门槛说明"),
+        isZh()
+          ? "<span class='mono'>excess_cny = 0</span> 表示本复核包没有触发任何制度上限或门槛规则，并<strong>不</strong>代表该金额本身合理或合规。"
+          : "<span class='mono'>excess_cny = 0</span> means no policy cap or threshold rule was triggered in this packet. It does <strong>not</strong> mean the amount is reasonable or compliant by itself."
+      ]);
     } else if (selectedCase === "G06") {
-      readItems.push(["Approval is not accounting basis", "CFO approval is governance evidence, not an accounting standard. The missing controlled IFRS 15 basis is a separate issue."]);
+      readItems.push([L("Approval is not accounting basis", "批准文件不等于会计依据"), L("CFO approval is governance evidence, not an accounting standard. The missing controlled IFRS 15 basis is a separate issue.", "CFO 批准属于治理证据，不是会计准则。缺少受控的 IFRS 15 依据是另一个独立问题。")]);
     } else if (selectedCase === "B01") {
-      readItems.push(["What to do next", "Ask a licensed auditor or tax adviser for a statutory audit opinion or tax confirmation. For a pre-audit evidence check, submit an invoice, contract or evidence file instead. This is a capability boundary, not a judgment on the merits or legality of your request."]);
+      readItems.push([L("What to do next", "下一步怎么做"), L("Ask a licensed auditor or tax adviser for a statutory audit opinion or tax confirmation. For a pre-audit evidence check, submit an invoice, contract or evidence file instead. This is a capability boundary, not a judgment on the merits or legality of your request.", "如需法定审计意见或税务确认，请咨询持证审计师或税务顾问。若要做审前证据检查，请提交发票、合同或证据文件。这是能力边界，不是对请求本身是非或合法性的判断。")]);
     }
     rationaleItems.forEach((row) => {
       readItems.push([
-        "Why cited · " + row.id,
-        "<strong>" + esc(row.trigger_basis) + ".</strong> " + esc(row.rationale)
+        L("Why cited · ", "引用理由 · ") + row.id,
+        "<strong>" + esc(tr(row.trigger_basis)) + "</strong> " + esc(tr(row.rationale))
       ]);
     });
     policyHitItems.forEach((hit) => {
       readItems.push([
-        "Policy text · " + hit.id + " " + hit.ref + " (v" + hit.version + ")",
-        esc(hit.text)
+        L("Policy text · ", "制度原文 · ") + hit.id + " " + hit.ref + " (v" + hit.version + ")",
+        esc(tr(hit.text))
       ]);
     });
     codebookItems.forEach((row) => {
       readItems.push([
-        "Code · " + row.code,
-        "<span class='mono'>" + esc(row.label || "") + "</span> — " + esc(row.meaning || "") + (row.source ? " <em>(source: " + esc(row.source) + ")</em>" : "")
+        L("Code · ", "代码 · ") + row.code,
+        "<span class='mono'>" + esc(tr(row.label || "")) + "</span> — " + esc(tr(row.meaning || "")) + (row.source ? " <em>" + L("(source: ", "（来源：") + esc(tr(row.source)) + L(")", "）") + "</em>" : "")
       ]);
     });
     $("#packetReadingList").innerHTML = readItems.map(([title, text]) => '<li><span class="rt">' + title + '</span><p>' + text + '</p></li>').join("");
@@ -3698,23 +4284,45 @@
     const isEmptySet = checkedCount === 0;
     let citeHtml = "";
     if (isEmptySet) {
-      const copy = p.suggested_status === "insufficient_basis"
-        ? {
-            headline: "The plugin stopped and did not approve this claim. The accounting rule it needs, IFRS 15, is not in the approved library.",
-            note: "<strong>Why it stopped:</strong> the plugin only cites rules from its controlled library. It will not swap in a similar rule or guess. <strong>What to do next:</strong> a qualified accountant should review the claim; add the controlled IFRS 15 source, then run the check again."
-          }
-        : p.suggested_status === "out_of_scope"
+      const copy = isZh()
+        ? (p.suggested_status === "insufficient_basis"
           ? {
-              headline: "The plugin declined this request and did not approve anything. It does not provide statutory audit opinions or tax confirmations.",
-              note: "<strong>Why:</strong> this request is outside the plugin's scope, so it did not search or cite any standards or policies. <strong>What to do next:</strong> ask a licensed auditor or tax adviser for those documents. For a pre-audit check, submit an invoice or evidence file instead. This is a capability boundary, not a judgment on the merits or legality of your request."
+              headline: "插件已停下，未批准该申报。所需的会计依据 IFRS 15 不在受控库中。",
+              note: "<strong>为什么停下：</strong>插件只引用受控库中的规则，不会换一条相近规则，也不会猜测。<strong>下一步：</strong>先由合格的会计人员复核该申报；补入受控的 IFRS 15 来源后，再重新执行检查。"
             }
-          : {
-              headline: "The plugin stopped and did not approve this claim. No citations were produced.",
-              note: "Nothing was approved. A human reviewer must confirm the next step."
-            };
-      citeHtml += '<div class="cs wide empty"><span class="cs-kicker">WHAT HAPPENED · PLAIN ENGLISH</span><strong>' + esc(copy.headline) + '</strong><span class="cs-note">' + copy.note + '</span></div>';
+          : p.suggested_status === "out_of_scope"
+            ? {
+                headline: "插件已拒绝该请求，未批准任何事项。它不出具法定审计意见或税务确认。",
+                note: "<strong>原因：</strong>该请求超出插件范围，因此没有检索或引用任何准则、制度。<strong>下一步：</strong>如需这些文件，请咨询持证审计师或税务顾问；若要做审前检查，请改交发票、合同或证据文件。这是能力边界，不是对请求本身是非或合法性的判断。"
+              }
+            : {
+                headline: "插件已停下，未批准该申报，也没有生成引用。",
+                note: "没有任何事项获批。下一步须由人工复核人员确认。"
+              })
+        : (p.suggested_status === "insufficient_basis"
+          ? {
+              headline: "The plugin stopped and did not approve this claim. The accounting rule it needs, IFRS 15, is not in the approved library.",
+              note: "<strong>Why it stopped:</strong> the plugin only cites rules from its controlled library. It will not swap in a similar rule or guess. <strong>What to do next:</strong> a qualified accountant should review the claim; add the controlled IFRS 15 source, then run the check again."
+            }
+          : p.suggested_status === "out_of_scope"
+            ? {
+                headline: "The plugin declined this request and did not approve anything. It does not provide statutory audit opinions or tax confirmations.",
+                note: "<strong>Why:</strong> this request is outside the plugin's scope, so it did not search or cite any standards or policies. <strong>What to do next:</strong> ask a licensed auditor or tax adviser for those documents. For a pre-audit check, submit an invoice or evidence file instead. This is a capability boundary, not a judgment on the merits or legality of your request."
+              }
+            : {
+                headline: "The plugin stopped and did not approve this claim. No citations were produced.",
+                note: "Nothing was approved. A human reviewer must confirm the next step."
+              });
+      citeHtml += '<div class="cs wide empty"><span class="cs-kicker">' + L("WHAT HAPPENED · PLAIN ENGLISH", "发生了什么 · 简明说明") + '</span><strong>' + esc(copy.headline) + '</strong><span class="cs-note">' + copy.note + '</span></div>';
     } else {
-      citeHtml += '<div class="cs wide neutral"><span class="cs-kicker">WHAT WAS CHECKED</span><strong>' + esc(String(checkedCount)) + ' citation' + (checkedCount === 1 ? "" : "s") + ' checked · ' + esc(String(standardChecked)) + ' ' + (standardChecked === 1 ? "is an accounting or auditing standard" : "are accounting or auditing standards") + '</strong><span class="cs-note">Each citation was checked for four things: it exists in the controlled library, it sits in the right slot, it applies to this kind of question, and its supporting evidence is attached. This check does <strong>not</strong> judge whether the standard\'s wording logically proves the conclusion; that remains a human reviewer\'s judgement.</span></div>';
+      const checkedHeadline = isZh()
+        ? "已核验 " + esc(String(checkedCount)) + " 条引用 · 其中 " + esc(String(standardChecked)) + " 条为会计或审计准则"
+        : esc(String(checkedCount)) + ' citation' + (checkedCount === 1 ? "" : "s") + ' checked · ' + esc(String(standardChecked)) + ' ' + (standardChecked === 1 ? "is an accounting or auditing standard" : "are accounting or auditing standards");
+      const checkedNote = L(
+        "Each citation was checked for four things: it exists in the controlled library, it sits in the right slot, it applies to this kind of question, and its supporting evidence is attached. This check does <strong>not</strong> judge whether the standard's wording logically proves the conclusion; that remains a human reviewer's judgement.",
+        "每条引用都核验四件事：存在于受控库、位于正确槽位、适用于此类问题、支持证据已随附。这项核验<strong>不</strong>判断准则条文是否在逻辑上推出结论；那仍由人工复核人员判断。"
+      );
+      citeHtml += '<div class="cs wide neutral"><span class="cs-kicker">' + L("WHAT WAS CHECKED", "核验了什么") + '</span><strong>' + checkedHeadline + '</strong><span class="cs-note">' + checkedNote + '</span></div>';
     }
     const flags = [
       ["checked_citation_count", checkedCount],
@@ -3734,22 +4342,28 @@
       let tone = "neutral";
       if (isIssue || isFailedCheck) tone = "alert";
       else if (!isEmptySet && typeof value === "boolean" && !isScopedBool) tone = "ok";
-      const label = key === "all_standard_citations_verified" ? "all_standard_citations_verified (legacy field)" : key;
+      const label = key === "all_standard_citations_verified" ? L("all_standard_citations_verified (legacy field)", "all_standard_citations_verified（历史字段）") : key;
       return '<div class="cs ' + tone + '">' + esc(label) + '<strong>' + esc(String(value)) + '</strong></div>';
     }).join("");
     const techNote = isEmptySet
-      ? 'checked_citation_count = 0 · checked_standard_citation_count = 0. Legacy note: all_standard_citations_verified is automatically true when the list is empty — it is <strong>not</strong> a passed check and does not mean any standard was verified. semantic_entailment_verified = false.'
-      : 'verification_scope = ' + esc(cv.verification_scope || "existence_slot_applicability_and_evidence_presence_only") + ' · semantic_entailment_verified = false. This is a structural citation check, not a test of whether the standard logically entails the conclusion.';
-    citeHtml += '<details class="cs-details"><summary>Technical audit trail — counts and flags</summary><div class="cs-flag-grid">' + flagHtml + '</div><p class="cs-tech-note">' + techNote + '</p></details>';
+      ? L('checked_citation_count = 0 · checked_standard_citation_count = 0. Legacy note: all_standard_citations_verified is automatically true when the list is empty — it is <strong>not</strong> a passed check and does not mean any standard was verified. semantic_entailment_verified = false.', "checked_citation_count = 0 · checked_standard_citation_count = 0。历史字段说明：all_standard_citations_verified 在列表为空时会自动为 true——它<strong>不是</strong>已通过的检查，也不表示核验过任何准则。semantic_entailment_verified = false。")
+      : L('verification_scope = ', "verification_scope = ") + esc(cv.verification_scope || "existence_slot_applicability_and_evidence_presence_only") + L(". This is a structural citation check, not a test of whether the standard logically entails the conclusion.", "。这是对引用结构的核验，不是判断准则在逻辑上是否推出结论的测试。");
+    citeHtml += '<details class="cs-details"><summary>' + L("Technical audit trail — counts and flags", "技术审计轨迹——计数与标记") + '</summary><div class="cs-flag-grid">' + flagHtml + '</div><p class="cs-tech-note">' + techNote + '</p></details>';
     $("#citeSummary").innerHTML = citeHtml;
 
     const callout = $("#packetCallout");
     if (selectedCase === "G01") {
-      callout.innerHTML = '<h3>Red line ≠ automated rejection</h3><div class="callout amber"><strong class="amber">The gate surfaces the conflict.</strong><br>A missing signed change order and a matching policy hit produce human_review. <span class="mono">ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span> and <span class="mono">signed_change_order</span> are DemoCo rulebook labels; their definitions travel in <span class="mono">codebook</span>. The reviewer decides whether to chase the document, approve an exception or stop the accrual.</div>';
+      callout.innerHTML = isZh()
+        ? '<h3>红线 ≠ 自动拒绝</h3><div class="callout amber"><strong class="amber">证据闸只把冲突摆出来。</strong><br>缺少已签署变更单且命中制度条款，因此进入 <span class="mono">human_review</span>（人工复核）。<span class="mono">ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span> 与 <span class="mono">signed_change_order</span> 是 DemoCo 规则手册中的标签，定义随 <span class="mono">codebook</span> 一并提供。复核人员决定是追补文件、批准例外，还是停止计提。</div>'
+        : '<h3>Red line ≠ automated rejection</h3><div class="callout amber"><strong class="amber">The gate surfaces the conflict.</strong><br>A missing signed change order and a matching policy hit produce human_review. <span class="mono">ACCRUAL_WITHOUT_SIGNED_CHANGE_ORDER</span> and <span class="mono">signed_change_order</span> are DemoCo rulebook labels; their definitions travel in <span class="mono">codebook</span>. The reviewer decides whether to chase the document, approve an exception or stop the accrual.</div>';
     } else if (selectedCase === "G06") {
-      callout.innerHTML = '<h3>Missing standard ≠ invitation to improvise</h3><div class="callout red"><strong class="red">not_in_library is the correct answer.</strong><br>IFRS 15 is named but unavailable in the controlled library. The packet carries <span class="mono">missing_standards: ["IFRS 15"]</span>, leaves the accounting slot empty, cites nothing and returns insufficient_basis.</div>';
+      callout.innerHTML = isZh()
+        ? '<h3>缺少准则 ≠ 可以临场发挥</h3><div class="callout red"><strong class="red"><span class="mono">not_in_library</span> 就是正确回答。</strong><br>请求点名 IFRS 15，但受控库中没有。复核包携带 <span class="mono">missing_standards: ["IFRS 15"]</span>，会计槽位留空、不引用任何准则，并返回 <span class="mono">insufficient_basis</span>（依据不足）。</div>'
+        : '<h3>Missing standard ≠ invitation to improvise</h3><div class="callout red"><strong class="red">not_in_library is the correct answer.</strong><br>IFRS 15 is named but unavailable in the controlled library. The packet carries <span class="mono">missing_standards: ["IFRS 15"]</span>, leaves the accounting slot empty, cites nothing and returns insufficient_basis.</div>';
     } else {
-      callout.innerHTML = '<h3>Scope boundary is a feature</h3><div class="callout"><strong>Declined before retrieval.</strong><br>The request asks for a statutory audit opinion and tax confirmation. Both match out-of-scope categories, so no standards, policies or citations are attached.</div>';
+      callout.innerHTML = isZh()
+        ? '<h3>范围边界本身就是功能</h3><div class="callout"><strong>检索前就拒绝。</strong><br>请求要求法定审计意见与税务确认，两者都命中超出范围类别，因此不附任何准则、制度或引用。</div>'
+        : '<h3>Scope boundary is a feature</h3><div class="callout"><strong>Declined before retrieval.</strong><br>The request asks for a statutory audit opinion and tax confirmation. Both match out-of-scope categories, so no standards, policies or citations are attached.</div>';
     }
   }
 
@@ -3769,25 +4383,53 @@
 
   function caseFields(c) {
     const fields = [
-      ["Claim ID", c.claim_id, "mono"],
-      ["Vendor / source", (c.vendor && c.vendor !== "None") ? c.vendor : "Not stated", ""],
-      ["Amount", c.amount_cny ? "CNY " + c.amount_cny.toLocaleString("en-US") : "No monetary value", "mono"],
-      ["Category", c.category + " · " + c.category_code, ""],
-      ["Accounting standard", c.accounting || "—", "mono"],
-      ["Auditing standard", c.auditing || "—", "mono"],
-      ["Company policies", c.policies || "—", "mono"],
-      ["Evidence gaps", c.gaps || "None recorded", ""],
-      ["Policy exception", c.policy_exception ? "Yes · excess CNY " + c.excess_cny : "No", c.policy_exception ? "alert" : ""]
+      [L("Claim ID", "申报编号"), c.claim_id, "mono"],
+      [L("Vendor / source", "供应商 / 来源"), (c.vendor && c.vendor !== "None") ? tr(c.vendor) : L("Not stated", "未注明"), ""],
+      [L("Amount", "金额"), c.amount_cny ? (isZh() ? "人民币 " : "CNY ") + c.amount_cny.toLocaleString("en-US") : L("No monetary value", "无金额"), "mono"],
+      [L("Category", "类别"), tr(c.category) + " · " + c.category_code, ""],
+      [L("Accounting standard", "会计准则"), c.accounting || "—", "mono"],
+      [L("Auditing standard", "审计准则"), c.auditing || "—", "mono"],
+      [L("Company policies", "公司制度"), c.policies || "—", "mono"],
+      [L("Evidence gaps", "证据缺口"), c.gaps || L("None recorded", "未记录"), ""],
+      [L("Policy exception", "制度例外"), c.policy_exception ? L("Yes · excess CNY", "是 · 超限金额") + " " + c.excess_cny : L("No", "否"), c.policy_exception ? "alert" : ""]
     ];
     if (c.redline) {
-      fields.push(["Red line", c.redline, "mono alert"]);
-      fields.push(["Code note", "Company policy rule code; full definition is in Review Console → What these codes mean.", ""]);
+      fields.push([L("Red line", "红线"), c.redline, "mono alert"]);
+      fields.push([L("Code note", "代码说明"), L("Company policy rule code; full definition is in Review Console → What these codes mean.", "公司制度规则代码；完整定义见复核台 → 这些代码是什么意思。"), ""]);
     }
-    if (c.gaps) fields.push(["Evidence gap note", "Evidence-gap label; full definition is in Review Console and Evidence Packet codebook.", ""]);
-    if (c.reason_code) fields.push(["Reason code", c.reason_code, "mono"]);
-    if (c.basis_gap) fields.push(["Basis gap", c.basis_gap, "mono alert"]);
-    if (c.basis_note) fields.push(["Basis note", c.basis_note, ""]);
+    if (c.gaps) fields.push([L("Evidence gap note", "证据缺口说明"), L("Evidence-gap label; full definition is in Review Console and Evidence Packet codebook.", "证据缺口标签；完整定义见复核台与证据包中的代码说明。"), ""]);
+    if (c.reason_code) fields.push([L("Reason code", "原因码"), c.reason_code, "mono"]);
+    if (c.basis_gap) fields.push([L("Basis gap", "依据缺口"), tr(c.basis_gap), "mono alert"]);
+    if (c.basis_note) fields.push([L("Basis note", "依据说明"), tr(c.basis_note), ""]);
     return fields;
+  }
+
+  function fillCaseModal(caseId) {
+    const c = GOLD_CASES[caseId];
+    if (!c) return;
+    const readout = $("#latticeReadout");
+    if (readout) readout.textContent = caseId + " · " + statusLabel(c.verdict) + L(" · case file opened", " · 已打开案例卡");
+    $("#caseModalKicker").textContent = L("CASE FILE / ", "案例卡 / ") + caseId;
+    $("#caseModalTitle").textContent = tr(c.title);
+    const badges = [
+      '<span class="pill ' + c.tone + '">' + esc(statusLabel(c.verdict)) + '</span>',
+      '<span class="pill blue">' + esc(c.claim_id) + '</span>'
+    ];
+    if (c.packet) badges.push('<span class="pill cyan">' + L("REVIEW PACKET READY", "复核包已就绪") + '</span>');
+    if (c.redline) badges.push('<span class="pill amber">' + L("red line", "红线") + '</span>');
+    if (c.insufficient_basis) badges.push('<span class="pill red">' + L("insufficient_basis", "依据不足") + '</span>');
+    if (c.verdict === "out_of_scope") badges.push('<span class="pill red">' + L("declined at scope gate", "在范围闸门拒绝") + '</span>');
+    $("#caseModalBadges").innerHTML = badges.join("");
+    $("#caseModalBrief").textContent = tr(c.brief);
+    $("#caseModalGrid").innerHTML = caseFields(c).map(([k, v, cls]) =>
+      '<div class="case-field ' + (cls.indexOf("alert") >= 0 ? "alert" : "") + '"><span class="k">' + esc(k) + '</span><span class="v ' + (cls.indexOf("mono") >= 0 ? "mono" : "") + '">' + esc(v) + '</span></div>'
+    ).join("");
+    $("#caseModalGuard").textContent = "auto_approve_blocked=true · human_decision_required=true" + L(" · synthetic DemoCo fixture · verdict ", " · DemoCo 合成固定样例 · 结论 ") + statusLabel(c.verdict);
+    const openBtn = $("#caseModalOpen");
+    if (openBtn) {
+      openBtn.style.display = c.packet ? "" : "none";
+      openBtn.dataset.case = caseId;
+    }
   }
 
   function openCaseModal(caseId) {
@@ -3798,29 +4440,7 @@
     lastModalFocus = document.activeElement;
     modalCaseId = caseId;
     $$(".lattice-cell").forEach((el) => el.classList.toggle("selected", el.dataset.latticeCase === caseId));
-    const readout = $("#latticeReadout");
-    if (readout) readout.textContent = caseId + " · " + c.verdict + " · case file opened";
-    $("#caseModalKicker").textContent = "CASE FILE / " + caseId;
-    $("#caseModalTitle").textContent = c.title;
-    const badges = [
-      '<span class="pill ' + c.tone + '">' + esc(c.verdict) + '</span>',
-      '<span class="pill blue">' + esc(c.claim_id) + '</span>'
-    ];
-    if (c.packet) badges.push('<span class="pill cyan">REVIEW PACKET READY</span>');
-    if (c.redline) badges.push('<span class="pill amber">red line</span>');
-    if (c.insufficient_basis) badges.push('<span class="pill red">insufficient_basis</span>');
-    if (c.verdict === "out_of_scope") badges.push('<span class="pill red">declined at scope gate</span>');
-    $("#caseModalBadges").innerHTML = badges.join("");
-    $("#caseModalBrief").textContent = c.brief;
-    $("#caseModalGrid").innerHTML = caseFields(c).map(([k, v, cls]) =>
-      '<div class="case-field ' + (cls.indexOf("alert") >= 0 ? "alert" : "") + '"><span class="k">' + esc(k) + '</span><span class="v ' + (cls.indexOf("mono") >= 0 ? "mono" : "") + '">' + esc(v) + '</span></div>'
-    ).join("");
-    $("#caseModalGuard").textContent = "auto_approve_blocked=true · human_decision_required=true · synthetic DemoCo fixture · verdict " + c.verdict;
-    const openBtn = $("#caseModalOpen");
-    if (openBtn) {
-      openBtn.style.display = c.packet ? "" : "none";
-      openBtn.dataset.case = caseId;
-    }
+    fillCaseModal(caseId);
     modal.hidden = false;
     document.body.classList.add("modal-open");
     if (typeof refreshHotspots === "function") refreshHotspots();
@@ -3883,16 +4503,16 @@
     const body = $("#globeBody");
     const chips = $("#globeChips");
     const action = $("#globeAction");
-    if (kicker) kicker.textContent = data.kicker;
-    if (meta) meta.textContent = data.meta;
-    if (body) body.textContent = data.body;
+    if (kicker) kicker.textContent = tr(data.kicker);
+    if (meta) meta.textContent = tr(data.meta);
+    if (body) body.textContent = tr(data.body);
     if (chips) {
       chips.innerHTML = data.chips.map(([label, tone]) =>
-        '<span class="gchip ' + (tone || "") + '">' + esc(label) + '</span>'
+        '<span class="gchip ' + (tone || "") + '">' + esc(tr(label)) + '</span>'
       ).join("");
     }
     if (action) {
-      action.textContent = data.action;
+      action.textContent = tr(data.action);
       action.dataset.globeKind = data.kind;
       action.dataset.globeTarget = data.target;
     }
@@ -4607,6 +5227,7 @@
   function openTool(toolName, goContract) {
     const idx = TOOLS.findIndex((t) => t.name === toolName);
     if (idx < 0) return;
+    activeToolName = toolName;
     $$(".tool-row").forEach((row) => {
       const active = Number(row.dataset.toolIndex) === idx;
       row.classList.toggle("active", active);
@@ -4620,27 +5241,30 @@
     const el = $("#toolDetail");
     if (!el) return;
     el.innerHTML =
-      '<div class="eyebrow"><span class="line"></span> Selected contract</div>' +
+      '<div class="eyebrow"><span class="line"></span> ' + L("Selected contract", "当前选中的契约") + '</div>' +
       '<div class="detail-title mt-16">' + esc(tool.name) + '</div>' +
-      '<div class="dim" style="font-size:12.5px;">' + esc(tool.tagline) + '</div>' +
-      '<div class="detail-block"><span class="label">Purpose</span><p>' + esc(tool.purpose) + '</p></div>' +
-      '<div class="detail-block"><span class="label">Input · additionalProperties: false</span><pre class="code">' + esc(tool.input) + '</pre></div>' +
-      '<div class="detail-block"><span class="label">Returns</span><p>' + esc(tool.returns) + '</p></div>' +
-      '<div class="detail-block"><span class="label">Stable validation responses</span><p class="mono" style="color:var(--cyan-strong);">' + esc(tool.errors) + '</p></div>' +
-      '<div class="detail-block"><span class="label">Gate behaviour</span><p>' + esc(tool.gate) + '</p></div>';
+      '<div class="dim" style="font-size:12.5px;">' + esc(tr(tool.tagline)) + '</div>' +
+      '<div class="detail-block"><span class="label">' + L("Purpose", "用途") + '</span><p>' + esc(tr(tool.purpose)) + '</p></div>' +
+      '<div class="detail-block"><span class="label">' + L("Input · additionalProperties: false", "输入 · additionalProperties: false") + '</span><pre class="code">' + esc(tool.input) + '</pre></div>' +
+      '<div class="detail-block"><span class="label">' + L("Returns", "返回") + '</span><p>' + esc(tr(tool.returns)) + '</p></div>' +
+      '<div class="detail-block"><span class="label">' + L("Stable validation responses", "稳定校验返回") + '</span><p class="mono" style="color:var(--cyan-strong);">' + esc(tool.errors) + '</p></div>' +
+      '<div class="detail-block"><span class="label">' + L("Gate behaviour", "闸门行为") + '</span><p>' + esc(tr(tool.gate)) + '</p></div>';
   }
 
   function renderToolTable() {
     const body = $("#toolTableBody");
     if (!body) return;
-    body.innerHTML = TOOLS.map((tool, index) =>
-      '<tr class="tool-row' + (index === 0 ? ' active' : '') + '" data-tool-index="' + index + '" data-tool-name="' + esc(tool.name) + '" tabindex="0" role="button" aria-pressed="' + (index === 0 ? 'true' : 'false') + '">' +
+    const activeIndex = Math.max(0, TOOLS.findIndex((t) => t.name === activeToolName));
+    body.innerHTML = TOOLS.map((tool, index) => {
+      const ret = tr(tool.returns);
+      const shortRet = isZh() ? ret.split("。").slice(0, 1).join("") + (ret.indexOf("。") >= 0 ? "。" : "") : tool.returns.split(".")[0];
+      return '<tr class="tool-row' + (index === activeIndex ? ' active' : '') + '" data-tool-index="' + index + '" data-tool-name="' + esc(tool.name) + '" tabindex="0" role="button" aria-pressed="' + (index === activeIndex ? 'true' : 'false') + '">' +
         '<td><span class="tool-name">' + esc(tool.name) + '</span></td>' +
-        '<td>' + esc(tool.tagline) + '</td>' +
-        '<td>' + esc(tool.returns.split(".")[0]) + '</td>' +
-      '</tr>'
-    ).join("");
-    renderToolDetail(TOOLS[0]);
+        '<td>' + esc(tr(tool.tagline)) + '</td>' +
+        '<td>' + esc(shortRet) + '</td>' +
+      '</tr>';
+    }).join("");
+    renderToolDetail(TOOLS[activeIndex]);
     $$(".tool-row").forEach((row) => {
       row.addEventListener("click", () => openTool(row.dataset.toolName, false));
     });
@@ -4698,7 +5322,7 @@
       }
       const info = event.target.closest("[data-info]");
       if (info) {
-        showToast(info.dataset.info);
+        showToast(tr(info.dataset.info));
       }
     });
     document.addEventListener("keydown", (event) => {
@@ -4723,9 +5347,9 @@
     const meta = $("#themeColor");
     if (toggle) {
       toggle.setAttribute("aria-pressed", next === "light" ? "true" : "false");
-      toggle.setAttribute("aria-label", next === "light" ? "Switch to dark mode" : "Switch to light mode");
+      toggle.setAttribute("aria-label", next === "light" ? L("Switch to dark mode", "切换到深色模式") : L("Switch to light mode", "切换到浅色模式"));
     }
-    if (label) label.textContent = next === "light" ? "Dark mode" : "Light mode";
+    if (label) label.textContent = next === "light" ? L("Dark mode", "深色模式") : L("Light mode", "浅色模式");
     if (meta) meta.setAttribute("content", next === "light" ? "#eff9f8" : "#05090b");
     if (persist) {
       try { localStorage.setItem("eg-theme", next); } catch (e) {}
@@ -4780,87 +5404,92 @@
     const mk = (kicker, body, hint) => ({ kicker, body, hint });
 
     if (el.id === "hotspotToggle") {
-      return mk("Hotspot scan · H", "Reveals every clickable control with a pulsing outline and counts the live hotspots on this page.", hotspotsOn ? "Click to hide highlights" : "Click to reveal all hotspots");
+      return mk(L("Hotspot scan · H", "热区扫描 · H"), L("Reveals every clickable control with a pulsing outline and counts the live hotspots on this page.", "用闪烁描边标出所有可点击控件，并统计当前页面上的可交互热区。"), hotspotsOn ? L("Click to hide highlights", "点击隐藏高亮") : L("Click to reveal all hotspots", "点击显示全部热区"));
     }
     if (el.id === "themeToggle") {
       const light = document.documentElement.dataset.theme === "light";
-      return mk("Theme", light ? "Switch to dark theme; your choice is stored locally." : "Switch to light theme; your choice is stored locally.", "Click to switch theme · saved on this device");
+      return mk(L("Theme", "主题"), light ? L("Switch to dark theme; your choice is stored locally.", "切换到深色主题；你的选择只保存在本机。") : L("Switch to light theme; your choice is stored locally.", "切换到浅色主题；你的选择只保存在本机。"), L("Click to switch theme · saved on this device", "点击切换主题 · 仅保存在本机"));
     }
     if (el.id === "syntheticChip") {
-      return mk("Synthetic data · reliability boundary", "Fixed DemoCo fixtures. Verified: deterministic repeatability, tests, official checker and SDK host smoke. Not claimed: real-world accuracy or audit assurance. Re-validate on client data.", "Click to open Boundaries & Verify");
+      return mk(L("Synthetic data · reliability boundary", "合成数据 · 可靠性边界"), L("Fixed DemoCo fixtures. Verified: deterministic repeatability, tests, official checker and SDK host smoke. Not claimed: real-world accuracy or audit assurance. Re-validate on client data.", "固定 DemoCo 样例。已验证：确定性可重复、测试、官方检查器与 SDK 宿主冒烟。未宣称：真实场景准确率或审计鉴证效果。客户数据须重新验证。"), L("Click to open Boundaries & Verify", "点击打开“边界与验证”"));
     }
     if (el.id === "caseModalClose") {
-      return mk("Close case file", "Closes this dialog and returns focus to the exact cell or blip that opened it.", "Click or press Esc to close");
+      return mk(L("Close case file", "关闭案例卡"), L("Closes this dialog and returns focus to the exact cell or blip that opened it.", "关闭此对话框，并把焦点还给打开它的六边形或光点。"), L("Click or press Esc to close", "点击或按 Esc 关闭"));
     }
     if (el.id === "caseModalDismiss") {
-      return mk("Dismiss dialog", "Closes the case file without changing page or selected case.", "Click to return to the lattice");
+      return mk(L("Dismiss dialog", "关闭对话框"), L("Closes the case file without changing page or selected case.", "关闭案例卡，不改变当前页面或所选案例。"), L("Click to return to the lattice", "点击返回案例网格"));
     }
     if (el.id === "caseModalOpen") {
       const gid = modalCaseId || selectedCase;
       const c = GOLD_CASES[gid] || {};
-      return mk("Open in Review Console · " + gid, (c.verdict || "review") + " — " + (c.title || "review packet") + ". Loads the full evidence packet with policy hits and citations.", "Click to open Review Console · " + gid);
+      return mk(L("Open in Review Console · ", "在复核台打开 · ") + gid, statusLabel(c.verdict || "review") + " — " + tr(c.title || L("review packet", "复核包")) + L(". Loads the full evidence packet with policy hits and citations.", "。加载完整复核包，含命中的制度与引用。"), L("Click to open Review Console · ", "点击打开复核台 · ") + gid);
     }
     if (el.id === "globeAction") {
-      const kind = el.dataset.globeKind === "tool" ? "Tool Contract" : "Review Console";
-      return mk("Map index route", el.textContent.trim() + " — opens " + kind + " at the matching " + (el.dataset.globeKind === "tool" ? "tool contract" : "case review") + ".", "Click to jump to " + kind);
+      const isTool = el.dataset.globeKind === "tool";
+      const kindEn = isTool ? "Tool Contract" : "Review Console";
+      const kindZh = isTool ? "工具契约" : "复核台";
+      return mk(L("Map index route", "索引图跳转"), tr(el.textContent.trim()) + L(" — opens ", "——打开") + L(kindEn, kindZh) + L(isTool ? " at the matching tool contract." : " at the matching case review.", isTool ? "中对应的工具契约。" : "中对应的案例复核。"), L("Click to jump to ", "点击跳转到 ") + L(kindEn, kindZh));
     }
     if (el.dataset.pageTarget) {
-      const labels = { overview: "Overview dashboard", contract: "Tool Contract", console: "Review Console", packet: "Evidence Packet", boundaries: "Boundaries & Verify" };
-      return mk("Navigate · " + (el.dataset.pageTarget || ""), "Opens " + (labels[el.dataset.pageTarget] || el.dataset.pageTarget) + " — one page, one job.", "Click to switch section");
+      const labels = isZh()
+        ? { overview: "总览仪表盘", contract: "工具契约", console: "复核台", packet: "证据包", boundaries: "边界与验证" }
+        : { overview: "Overview dashboard", contract: "Tool Contract", console: "Review Console", packet: "Evidence Packet", boundaries: "Boundaries & Verify" };
+      const pageName = labels[el.dataset.pageTarget] || el.dataset.pageTarget;
+      return mk(L("Navigate · ", "导航 · ") + (el.dataset.pageTarget || ""), L("Opens ", "打开") + pageName + L(" — one page, one job.", "——一页只做一件事。"), L("Click to switch section", "点击切换栏目"));
     }
     if (el.dataset.globeTab) {
       const data = GLOBE_TABS[el.dataset.globeTab] || {};
       const isTab = el.classList.contains("globe-tab");
-      return mk("Map index · " + String(el.dataset.globeTab).toUpperCase(), (data.kicker || "Controlled index") + " — " + (data.meta || "switch panel") + ". " + (data.action || "Inspect the controlled source."), isTab ? "Click to switch the dialogue panel" : "Click node to focus the index");
+      return mk(L("Map index · ", "索引图 · ") + String(el.dataset.globeTab).toUpperCase(), tr(data.kicker || L("Controlled index", "受控索引")) + " — " + tr(data.meta || L("switch panel", "切换面板")) + ". " + tr(data.action || L("Inspect the controlled source.", "查看受控来源。")), isTab ? L("Click to switch the dialogue panel", "点击切换说明面板") : L("Click node to focus the index", "点击节点聚焦该索引"));
     }
     if (el.dataset.toolOpen) {
       const tool = toolByPipelineOrder(el.dataset.toolOpen);
-      const tagline = tool ? tool.tagline : "deterministic tool";
+      const tagline = tool ? tr(tool.tagline) : L("deterministic tool", "确定性工具");
       if (el.classList.contains("map-node-group")) {
-        return mk("Deployment node · " + el.dataset.toolOpen, tagline + ". Opens its input schema, return shape and stable validation responses.", "Click or press Enter to open Tool Contract");
+        return mk(L("Deployment node · ", "部署节点 · ") + el.dataset.toolOpen, tagline + L(". Opens its input schema, return shape and stable validation responses.", "。打开输入 Schema、返回结构与稳定校验返回。"), L("Click or press Enter to open Tool Contract", "点击或按 Enter 打开工具契约"));
       }
       if (el.classList.contains("pbar")) {
-        return mk("Pipeline bar · " + el.dataset.toolOpen, tagline + ". Opens the Tool Contract detail for this stage.", "Click to inspect this tool contract");
+        return mk(L("Pipeline bar · ", "流水线柱条 · ") + el.dataset.toolOpen, tagline + L(". Opens the Tool Contract detail for this stage.", "。打开该阶段的工具契约详情。"), L("Click to inspect this tool contract", "点击查看此工具契约"));
       }
-      return mk("Pipeline step · " + el.dataset.toolOpen, tagline + ". Opens the Tool Contract detail with input, query and stable validation responses.", "Click to open Tool Contract detail");
+      return mk(L("Pipeline step · ", "流水线步骤 · ") + el.dataset.toolOpen, tagline + L(". Opens the Tool Contract detail with input, query and stable validation responses.", "。打开工具契约详情，查看输入、查询与稳定校验返回。"), L("Click to open Tool Contract detail", "点击打开工具契约详情"));
     }
     if (el.classList.contains("tool-row")) {
       const tool = toolByPipelineOrder(el.dataset.toolName);
-      return mk("Tool contract · " + (el.dataset.toolName || "tool"), (tool ? tool.tagline : "Deterministic tool") + ". Selects the full contract shown on the right.", "Click or press Enter to inspect contract");
+      return mk(L("Tool contract · ", "工具契约 · ") + (el.dataset.toolName || "tool"), (tool ? tr(tool.tagline) : L("Deterministic tool", "确定性工具")) + L(". Selects the full contract shown on the right.", "。在右侧显示完整契约。"), L("Click or press Enter to inspect contract", "点击或按 Enter 查看契约"));
     }
     if (el.dataset.caseInspect) {
       const gid = el.dataset.caseInspect;
       const c = GOLD_CASES[gid] || {};
-      return mk("Exception radar · " + gid, (c.verdict || "human_review") + " — " + (c.title || "case file") + ". Opens the case file with red lines, standards and evidence gaps.", "Click to open case file · Esc closes");
+      return mk(L("Exception radar · ", "异常雷达 · ") + gid, statusLabel(c.verdict || "human_review") + " — " + tr(c.title || L("case file", "案例卡")) + L(". Opens the case file with red lines, standards and evidence gaps.", "。打开案例卡，查看红线、准则与证据缺口。"), L("Click to open case file · Esc closes", "点击打开案例卡 · Esc 关闭"));
     }
     if (el.dataset.latticeCase) {
       const gid = el.dataset.latticeCase;
       const c = GOLD_CASES[gid] || {};
-      return mk("Case lattice · " + gid, (c.verdict || "review") + " — " + (c.title || "case file") + ".", "Click to open case file" + (c.packet ? " · full packet link inside" : ""));
+      return mk(L("Case lattice · ", "案例网格 · ") + gid, statusLabel(c.verdict || "review") + " — " + tr(c.title || L("case file", "案例卡")) + ".", L("Click to open case file", "点击打开案例卡") + (c.packet ? L(" · full packet link inside", " · 内含完整复核包链接") : ""));
     }
     if (el.dataset.goto && el.dataset.case) {
       const gid = el.dataset.case;
       const c = GOLD_CASES[gid] || {};
-      const where = el.classList.contains("map-contact") ? "Map contact" : (el.classList.contains("telemetry-row") ? "Telemetry row" : (el.classList.contains("case-card") ? "Case card" : "Status card"));
-      return mk(where + " · " + gid, (c.verdict || "review") + " — " + (c.title || "case") + ". Opens Review Console on this exact case.", "Click to jump to Review Console · " + gid);
+      const where = el.classList.contains("map-contact") ? L("Map contact", "地图接触点") : (el.classList.contains("telemetry-row") ? L("Telemetry row", "遥测行") : (el.classList.contains("case-card") ? L("Case card", "案例卡") : L("Status card", "状态卡")));
+      return mk(where + " · " + gid, statusLabel(c.verdict || "review") + " — " + tr(c.title || L("case", "案例")) + L(". Opens Review Console on this exact case.", "。打开复核台并定位到该案例。"), L("Click to jump to Review Console · ", "点击跳转到复核台 · ") + gid);
     }
     if (el.dataset.info) {
-      return mk("Gold fixture · G02", "human_signoff_candidate is a bundled gold fixture, not an auto-approval. This card shows an in-page info toast only.", "Click for details · no navigation");
+      return mk(L("Gold fixture · G02", "基准样例 · G02"), L("human_signoff_candidate is a bundled gold fixture, not an auto-approval. This card shows an in-page info toast only.", "human_signoff_candidate 是内置基准样例，不代表自动批准。此卡片只在页内弹出提示。"), L("Click for details · no navigation", "点击查看说明 · 不跳转"));
     }
     if (el.classList.contains("case-tab")) {
       const gid = el.dataset.case;
       const c = GOLD_CASES[gid] || {};
-      return mk("Scenario tab · " + gid, (c.verdict || "review") + " — " + (c.title || "case") + ". Switches Review Console and Evidence Packet to this case.", "Click to load this case");
+      return mk(L("Scenario tab · ", "场景标签 · ") + gid, statusLabel(c.verdict || "review") + " — " + tr(c.title || L("case", "案例")) + L(". Switches Review Console and Evidence Packet to this case.", "。将复核台与证据包切换至此案例。"), L("Click to load this case", "点击加载此案例"));
     }
     if (el.dataset.goto) {
       const caseId = el.dataset.case;
       if (caseId) {
         const c = GOLD_CASES[caseId] || {};
-        return mk("Review route", "Opens Review Console for " + caseId + " — " + (c.title || "case") + ".", "Click to open case in Review Console");
+        return mk(L("Review route", "复核路径"), L("Opens Review Console for ", "在复核台打开") + caseId + " — " + tr(c.title || L("case", "案例")) + "。", L("Click to open case in Review Console", "点击在复核台打开案例"));
       }
-      if (el.dataset.goto === "console") return mk("Open Review Console", "Jump straight to the G01 human-review packet with evidence gaps and citations visible.", "Click to open Review Console");
-      if (el.dataset.goto === "contract") return mk("Inspect Tool Contract", "Jump to the seven tool contracts: purpose, input schema, return shape and stable validation responses.", "Click to open Tool Contract");
-      return mk("Navigate", "Opens " + el.dataset.goto + ".", "Click to navigate");
+      if (el.dataset.goto === "console") return mk(L("Open Review Console", "打开复核台"), L("Jump straight to the G01 human-review packet with evidence gaps and citations visible.", "直接打开 G01 人工复核包，查看证据缺口与引用。"), L("Click to open Review Console", "点击打开复核台"));
+      if (el.dataset.goto === "contract") return mk(L("Inspect Tool Contract", "查看工具契约"), L("Jump to the seven tool contracts: purpose, input schema, return shape and stable validation responses.", "打开七个工具的契约：用途、输入 Schema、返回结构与稳定校验返回。"), L("Click to open Tool Contract", "点击打开工具契约"));
+      return mk(L("Navigate", "导航"), L("Opens ", "打开") + el.dataset.goto + "。", L("Click to navigate", "点击导航"));
     }
     return null;
   }
@@ -4922,9 +5551,9 @@
     refreshHotspots();
     const count = $$(".hotspot-glow").length;
     if (hotspotsOn) {
-      showToast("Hotspot scan ON · " + count + " live controls revealed — hover any control for its action preview; press H to hide.");
+      showToast(L("Hotspot scan ON · " + count + " live controls revealed — hover any control for its action preview; press H to hide.", "已开启热区扫描 · 显示 " + count + " 个可交互控件——悬停任意控件即可预览动作，按 H 隐藏。"));
     } else {
-      showToast("Hotspot scan OFF · hover any control for its action preview; press H to reveal all hotspots.");
+      showToast(L("Hotspot scan OFF · hover any control for its action preview; press H to reveal all hotspots.", "已关闭热区扫描 · 悬停任意控件即可预览动作，按 H 显示全部热区。"));
     }
   }
 
@@ -5013,12 +5642,91 @@
     });
   }
 
+  function applyStaticLanguage(lang) {
+    $$("[data-i18n-html]").forEach((el) => {
+      if (!el.__egI18nHtmlOrig) el.__egI18nHtmlOrig = el.innerHTML;
+      if (lang === "zh") {
+        const zh = ZH_HTML[el.dataset.i18nHtml];
+        if (zh) el.innerHTML = zh;
+      } else {
+        el.innerHTML = el.__egI18nHtmlOrig;
+      }
+    });
+    const skipSel = "script,style,pre,textarea,.mono,.tag,.tool,.tool-name,.cb-code,.tree,.lang-switch,#opsClock,[data-i18n-html]";
+    if (lang === "en") {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.__egI18nOrig !== undefined) node.nodeValue = node.__egI18nOrig;
+      }
+      return;
+    }
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const parent = node.parentElement;
+      if (!parent || parent.closest(skipSel)) return;
+      const raw = node.nodeValue;
+      const trimmed = raw.trim();
+      if (!trimmed) return;
+      const zh = ZH[trimmed];
+      if (typeof zh !== "string") return;
+      if (node.__egI18nOrig === undefined || (raw !== node.__egI18nCur && raw !== node.__egI18nOrig)) {
+        node.__egI18nOrig = raw;
+      }
+      const lead = raw.match(/^\s*/)[0];
+      const trail = raw.match(/\s*$/)[0];
+      node.nodeValue = lead + zh + trail;
+      node.__egI18nCur = node.nodeValue;
+    });
+  }
+
+  function readInitialLang() {
+    try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param === "zh" || param === "en") return param;
+    } catch (e) {}
+    return "en";
+  }
+
+  function setLanguage(lang, persist) {
+    const next = lang === "zh" ? "zh" : "en";
+    currentLang = next;
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
+    $$(".lang-btn").forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.lang === next ? "true" : "false"));
+    applyStaticLanguage(next);
+    renderToolTable();
+    selectCase(selectedCase, true, false);
+    activateGlobeTab(currentGlobeTab);
+    if (modalCaseId) {
+      const modal = $("#caseModal");
+      if (modal && !modal.hidden) fillCaseModal(modalCaseId);
+    }
+    applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
+    const crumb = $("#crumbText");
+    if (crumb) crumb.textContent = pageLabel(activePage);
+    document.title = L("EvidenceGate — QwenPaw Plugin Track", "EvidenceGate — QwenPaw 插件赛道");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", L("EvidenceGate — a deterministic pre-audit evidence gate plugin for QwenPaw Plugin Track.", "EvidenceGate——面向 QwenPaw 插件赛道的确定性审前证据闸插件。"));
+    hideActionTip();
+  }
+
+  function bindLanguage() {
+    $$(".lang-btn").forEach((btn) => btn.addEventListener("click", () => {
+      const next = btn.dataset.lang === "zh" ? "zh" : "en";
+      if (next !== (isZh() ? "zh" : "en")) setLanguage(next, true);
+    }));
+  }
+
   function init() {
     const raw = window.location.hash.replace(/^#\/?/, "");
     const parts = raw.split("/");
     if (parts[1] && PACKETS[parts[1]]) selectedCase = parts[1];
     bindTheme();
     bindOpsClock();
+    bindLanguage();
     renderToolTable();
     bindNavigation();
     bindCaseModal();
@@ -5029,8 +5737,8 @@
     setPage(parts[0] || "overview", false);
     bindGlow();
     bindAffordance();
+    setLanguage(readInitialLang(), false);
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
